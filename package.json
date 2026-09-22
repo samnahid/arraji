@@ -1,0 +1,12 @@
+{
+  "name": "arrajiinmadrasah",
+  "version": "1.0.0",
+  "description": "আর রাজী ইন্টারন্যাশনাল মাদ্রাসা ওয়েবসাইট",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "Shamim Ahmed Nahid",
+  "license": "ISC"
+}
