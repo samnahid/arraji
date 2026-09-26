@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>আর রাজী ইন্টারন্যাশনাল মাদ্রাসা | AR-RAJI International Madrasah Bogura</title>
 
+    <!-- এসইও ও সোশ্যাল শেয়ারিং মেটা ট্যাগ (SEO & Open Graph) -->
+    <meta name="description" content="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা, বগুড়া — ইসলামী শিক্ষা, আধুনিক সিলেবাস, ইংরেজি ও স্কিল ডেভেলপমেন্টের সমন্বয়ে মানসম্মত শিক্ষা। ভর্তি চলছে: 01713-976768">
+    <meta name="theme-color" content="#0c4a36">
+    <meta property="og:title" content="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা | AR-RAJI International Madrasah Bogura">
+    <meta property="og:description" content="আধুনিক শিক্ষা ও নৈতিকতার সমন্বয় — ইসলামী শিক্ষা, আধুনিক সিলেবাস, ইংরেজি ও স্কিল ডেভেলপমেন্ট।">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="banner.jpg">
+
     <!-- ফেভিকন (Madrasah Logo) -->
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="apple-touch-icon" href="logo.jpg">
@@ -69,9 +77,9 @@
                 <button class="btn btn-primary open-modal-btn" onclick="openAdmissionModal()">
                     <i class="fa-solid fa-user-plus"></i> রেজিস্ট্রেশন
                 </button>
-                <div class="hamburger-menu" id="hamburgerMenu">
+                <button class="hamburger-menu" id="hamburgerMenu" aria-label="মোবাইল মেনু খুলুন বা বন্ধ করুন" aria-expanded="false">
                     <i class="fa-solid fa-bars"></i>
-                </div>
+                </button>
             </div>
         </div>
     </header>
@@ -113,10 +121,10 @@
                     <button class="btn btn-glow" onclick="openAdmissionModal()">
                         <i class="fa-solid fa-pen-to-square"></i> রেজিস্ট্রেশন করুন
                     </button>
-                    <button class="btn btn-play" onclick="openVideoModal()">
-                        <div class="play-icon-box"><i class="fa-solid fa-play"></i></div>
+                    <a class="btn btn-play" href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer">
+                        <div class="play-icon-box"><i class="fa-solid fa-circle-play"></i></div>
                         <span>ভিডিও দেখুন</span>
-                    </button>
+                    </a>
                 </div>
 
                 <!-- পিল ট্যাপ স্ট্যাটাস ফিল্টার (Hero Feature Pills) -->
@@ -277,68 +285,81 @@
             </div>
 
             <div class="courses-grid">
-                <!-- বিভাগ ১ -->
+                <!-- বিভাগ ১: নূরানী ও নাজেরা বিভাগ (পবিত্র কুরআন পাঠ ও সঠিক উচ্চারণ) -->
                 <div class="course-card">
                     <div class="course-thumb">
-                        <img src="WhatsApp Image 2026-07-26 at 11.25.30 (1).jpeg" alt="নূরানী ও নাজেরা বিভাগ">
+                        <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=80" alt="নূরানী ও নাজেরা বিভাগ - কুরআন শিক্ষা" loading="lazy">
                         <span class="seat-badge">ভর্তি চলছে</span>
                     </div>
                     <div class="course-body">
                         <h3 class="course-title">নূরানী ও নাজেরা বিভাগ</h3>
-                        <p class="course-desc">সহজ ও আকর্ষণীয় উপায়ে শুদ্ধ মাখরাজে কুরআন শিক্ষা এবং প্রয়োজনীয় মাসআলা ও দু'আ শিক্ষা।</p>
+                        <p class="course-desc">সহজ ও আকর্ষণীয় উপায়ে শুদ্ধ মাখরাজে কুরআন শিক্ষা এবং প্রয়োজনীয় দৈনন্দিন মাসআলা ও দু'আ শিক্ষা।</p>
                         <a href="#admission-notice" onclick="openAdmissionModal('নূরানী ও নাজেরা বিভাগ')" class="btn btn-outline-cyan">ভর্তি হন <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
 
-                <!-- বিভাগ ২ -->
+                <!-- বিভাগ ২: আন্তর্জাতিক হিফজ বিভাগ (কুরআন মুখস্থকরণ ও তাজবীদ) -->
                 <div class="course-card">
                     <div class="course-thumb">
-                        <img src="WhatsApp Image 2026-07-26 at 11.25.30 (2).jpeg" alt="আন্তর্জাতিক হিফজ বিভাগ">
+                        <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80" alt="আন্তর্জাতিক হিফজ বিভাগ" loading="lazy">
                         <span class="seat-badge">বিশেষ যত্ন</span>
                     </div>
                     <div class="course-body">
                         <h3 class="course-title">আন্তর্জাতিক হিফজ বিভাগ</h3>
-                        <p class="course-desc">তাজবীদ সহ সম্পূর্ণ কুরআন হিফজ এবং আন্তর্জাতিক কেরাত ও হিফজ প্রতিযোগিতার উপযোগী প্রস্তুতি।</p>
+                        <p class="course-desc">তাজবীদ সহ সম্পূর্ণ কুরআন হিফজ এবং আন্তর্জাতিক কেরাত ও হিফজ প্রতিযোগিতার উপযোগী নিবিড় প্রস্তুতি।</p>
                         <a href="#admission-notice" onclick="openAdmissionModal('আন্তর্জাতিক হিফজ বিভাগ')" class="btn btn-outline-cyan">ভর্তি হন <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
 
-                <!-- বিভাগ ৩ -->
+                <!-- বিভাগ ৩: আধুনিক জেনারেল সিলেবাস (বাংলা, গণিত, বিজ্ঞান ও ইংরেজি) -->
                 <div class="course-card">
                     <div class="course-thumb">
-                        <img src="WhatsApp Image 2026-07-26 at 11.25.30.jpeg" alt="আধুনিক সিলেবাস ও ইংরেজি">
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" alt="আধুনিক জেনারেল সিলেবাস ও শ্রেণিকক্ষ" loading="lazy">
                         <span class="seat-badge">আধুনিক কারিকুলাম</span>
                     </div>
                     <div class="course-body">
                         <h3 class="course-title">আধুনিক জেনারেল সিলেবাস</h3>
-                        <p class="course-desc">দ্বীনি শিক্ষার সাথে জেনারেল বিষয়সমূহ যেমন গণিত, ইংরেজি, পরিবেশ বিজ্ঞান শিক্ষা দান।</p>
+                        <p class="course-desc">দ্বীনি শিক্ষার সাথে জেনারেল বিষয়সমূহ যেমন গণিত, ইংরেজি ও বিজ্ঞান বিষয়ে মানসম্মত আধুনিক পাঠদান।</p>
                         <a href="#admission-notice" onclick="openAdmissionModal('আধুনিক জেনারেল সিলেবাস')" class="btn btn-outline-cyan">ভর্তি হন <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
 
-                <!-- বিভাগ ৪ -->
+                <!-- বিভাগ ৪: আইটি ও স্কিল ডেভেলপমেন্ট বিভাগ (কম্পিউটার ও ল্যাঙ্গুয়েজ) -->
                 <div class="course-card">
                     <div class="course-thumb">
-                        <img src="WhatsApp Image 2026-07-26 at 11.25.29.jpeg" alt="কম্পিউটার ও স্কিল ডেভেলপমেন্ট">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="কম্পিউটার ও স্কিল ডেভেলপমেন্ট ল্যাব" loading="lazy">
                         <span class="seat-badge">আইটি স্কিল</span>
                     </div>
                     <div class="course-body">
                         <h3 class="course-title">স্কিল ডেভেলপমেন্ট বিভাগ</h3>
-                        <p class="course-desc">কম্পিউটার অ্যাপ্লিকেশন, বেসিক আইটি ও ইংরেজি স্পোকেন কোর্সের মাধ্যমে আগামী প্রজন্মের দক্ষতা তৈরি।</p>
+                        <p class="course-desc">কম্পিউটার অ্যাপ্লিকেশন, বেসিক আইটি ও ইংরেজি স্পোকেন কোর্সের মাধ্যমে ভবিষ্যৎ প্রজন্মের দক্ষতা তৈরি।</p>
                         <a href="#admission-notice" onclick="openAdmissionModal('স্কিল ডেভেলপমেন্ট বিভাগ')" class="btn btn-outline-cyan">ভর্তি হন <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
 
-                <!-- বিভাগ ৫ -->
+                <!-- বিভাগ ৫: কিতাব ও আরবি সাহিত্য বিভাগ (হাদীস, তাফসীর ও ফিকাহ) -->
                 <div class="course-card">
                     <div class="course-thumb">
-                        <img src="banner.jpg" alt="কিতাব ও দ্বীনিয়াত সেকশন">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" alt="কিতাব ও আরবি সাহিত্য লাইব্রেরি" loading="lazy">
                         <span class="seat-badge">উচ্চতর শিক্ষা</span>
                     </div>
                     <div class="course-body">
                         <h3 class="course-title">কিতাব ও আরবি সাহিত্য</h3>
-                        <p class="course-desc">হাদীস, তাফসীর, ফিকাহ এবং প্রয়োজনীয় ধর্মীয় জ্ঞানার্জনের বিশেষ বিভাগ।</p>
+                        <p class="course-desc">হাদীস, তাফসীর, ফিকাহ এবং প্রয়োজনীয় ধর্মীয় জ্ঞানার্জনের সমন্বয়ে উচ্চতর দ্বীনি বিভাগ।</p>
                         <a href="#admission-notice" onclick="openAdmissionModal('কিতাব ও আরবি সাহিত্য')" class="btn btn-outline-cyan">ভর্তি হন <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- বিভাগ ৬: প্রি-স্কুল ও প্লে নার্সারি বিভাগ (স্নেহময় শিশু যত্ন) -->
+                <div class="course-card">
+                    <div class="course-thumb">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="প্লে ও প্রাক-প্রাথমিক বিভাগ" loading="lazy">
+                        <span class="seat-badge">স্নেহশীল পরিবেশ</span>
+                    </div>
+                    <div class="course-body">
+                        <h3 class="course-title">প্লে ও প্রাক-প্রাথমিক বিভাগ</h3>
+                        <p class="course-desc">আনন্দময় খেলার ছলে শিশুদের বর্ণমালা, নৈতিক শিষ্টাচার ও ইসলামী বুনিয়াদি শিক্ষা প্রদান।</p>
+                        <a href="#admission-notice" onclick="openAdmissionModal('প্লে ও প্রাক-প্রাথমিক বিভাগ')" class="btn btn-outline-cyan">ভর্তি হন <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -452,72 +473,383 @@
         </div>
     </section>
 
-    <!-- ১০. একনজরে আমাদের শিক্ষক মণ্ডলী (Teachers Section) -->
+    <!-- ১০. একনজরে আমাদের শিক্ষক মণ্ডলী (Teachers Section - 16 Well-Organized Faculties) -->
     <section class="section teachers-section" id="teachers">
         <div class="container">
             <div class="section-header text-center">
-                <h2 class="section-title">আমাদের দক্ষ <span class="highlight-text">শিক্ষকমণ্ডলী</span></h2>
-                <p class="section-subtitle">আমাদের সুশিক্ষিত, নিবেদিত ও যোগ্য শিক্ষকবৃন্দ</p>
+                <span class="section-badge"><i class="fa-solid fa-chalkboard-user"></i> শিক্ষকমণ্ডলী</span>
+                <h2 class="section-title">আমাদের সুদক্ষ ও নিবেদিত <span class="highlight-text">শিক্ষকমণ্ডলী</span></h2>
+                <p class="section-subtitle">দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে আগামী প্রজন্ম গড়ার কারিগর আমাদের সুযোগ্য শিক্ষকমণ্ডলী</p>
             </div>
 
-            <!-- ফিল্টার পিল বাটনসমূহ -->
+            <!-- ফিল্টার পিল বাটনসমূহ (Filter Pills) -->
             <div class="teacher-filter-pills">
-                <button class="filter-btn active" data-filter="all">সকল</button>
-                <button class="filter-btn" data-filter="nurani">নূরানী ও নাজেরা</button>
-                <button class="filter-btn" data-filter="hifz">হিফজ বিভাগ</button>
-                <button class="filter-btn" data-filter="general">আধুনিক বিভাগ</button>
-                <button class="filter-btn" data-filter="admin">প্রশাসন</button>
+                <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-users"></i> সকল শিক্ষক (১৬)</button>
+                <button class="filter-btn" data-filter="admin"><i class="fa-solid fa-user-tie"></i> প্রশাসন ও সমন্বয়</button>
+                <button class="filter-btn" data-filter="islamic"><i class="fa-solid fa-quran"></i> হিফজ ও ইসলামিক শিক্ষা</button>
+                <button class="filter-btn" data-filter="general"><i class="fa-solid fa-book-open"></i> সাধারণ ও বিষয়ভিত্তিক</button>
+                <button class="filter-btn" data-filter="noorani"><i class="fa-solid fa-shapes"></i> নূরানী ও প্রাক-প্রাথমিক</button>
             </div>
 
-            <!-- শিক্ষক প্রোফাইল গ্রিড -->
+            <!-- শিক্ষক প্রোফাইল গ্রিড (Teachers Grid) -->
             <div class="teachers-grid">
-                <div class="teacher-card" data-category="admin">
-                    <div class="teacher-img-wrapper">
-                        <img src="658297417_122164058000920351_1991885118339064005_n.jpg" alt="প্রধান শিক্ষক/পরিচালক">
-                        <span class="role-badge">প্রশাসন</span>
+
+                <!-- শিক্ষক ০১: মোঃ মুছাদ্দীক হাসান (ভাইস প্রিন্সিপাল) -->
+                <div class="teacher-card leadership-card" data-category="admin islamic">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Md Musaddik Hasan.jpeg" alt="মোঃ মুছাদ্দীক হাসান - ভাইস প্রিন্সিপাল" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-star"></i> প্রশাসন</span>
+                        </div>
                     </div>
                     <div class="teacher-info">
-                        <h3>মাওলানা মোঃ আল-আমীন</h3>
-                        <span class="designation">অধ্যক্ষ ও প্রধান পরিচালক</span>
+                        <h3 class="teacher-name">মোঃ মুছাদ্দীক হাসান</h3>
+                        <p class="teacher-en-name">Md Musaddik Hasan</p>
+                        <span class="designation">ভাইস প্রিন্সিপাল</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.A in English &amp; Kamil (Tafsir)</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-building-columns"></i> আর-রাজি ইন্টারন্যাশনাল মাদ্রাসা
+                        </div>
                     </div>
                 </div>
 
-                <div class="teacher-card" data-category="hifz">
-                    <div class="teacher-img-wrapper">
-                        <img src="660372639_122164480358920351_5399313958291238322_n.jpg" alt="প্রধান হাফেজ">
-                        <span class="role-badge">হিফজ</span>
+                <!-- শিক্ষক ০২: মোঃ রেজাউল করিম (কো-অর্ডিনেটর) -->
+                <div class="teacher-card leadership-card" data-category="admin">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Rejaul Karim.jpeg" alt="মোঃ রেজাউল করিম - কো-অর্ডিনেটর" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-user-gear"></i> সমন্বয়ক</span>
+                        </div>
                     </div>
                     <div class="teacher-info">
-                        <h3>হাফেজ ক্বারী শফিকুল ইসলাম</h3>
-                        <span class="designation">প্রধান হাফেজ ও ক্বারী</span>
+                        <h3 class="teacher-name">মোঃ রেজাউল করিম</h3>
+                        <p class="teacher-en-name">Md Rejaul Karim</p>
+                        <span class="designation">কো-অর্ডিনেটর</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>সার্বিক একাডেমিক ও প্রশাসনিক সমন্বয়</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-building-columns"></i> আর-রাজি ইন্টারন্যাশনাল মাদ্রাসা
+                        </div>
                     </div>
                 </div>
 
+                <!-- শিক্ষক ০৩: মোঃ আব্দুর রহমান -->
+                <div class="teacher-card" data-category="islamic general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/A. Rahman.jpeg" alt="মোঃ আব্দুর রহমান" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-book-quran"></i> ইসলামিক স্টাডিজ</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">মোঃ আব্দুর রহমান</h3>
+                        <p class="teacher-en-name">MD. Abdur Rahman</p>
+                        <span class="designation">সিনিয়র শিক্ষক</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>M.A (Political Science), দাওরায়ে হাদিস, কামিল (তাফসীর)</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-book-open"></i> তাফসীর, হাদিস ও রাষ্ট্রবিজ্ঞান
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ০৪: হাফেজ মাওলানা মুফতি আবু মুসা -->
+                <div class="teacher-card" data-category="islamic">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Abu Musa.jpeg" alt="হাফেজ মাওলানা মুফতি আবু মুসা" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-quran"></i> হিফজুল কুরআন</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">হাফেজ মাওঃ মুফতি আবু মুসা</h3>
+                        <p class="teacher-en-name">Hafez Maulana Mufti Abu Musa</p>
+                        <span class="designation">হিফজ ও ক্বিরাত প্রশিক্ষক</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-award"></i>
+                            <span>হুফফাজ প্রশিক্ষণ ও নূরানী প্রশিক্ষণপ্রাপ্ত</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-mosque"></i> আন্তর্জাতিক হিফজ বিভাগ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ০৫: মাওলানা মোঃ শামীম আহমদ -->
+                <div class="teacher-card" data-category="islamic noorani">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Shamim.jpeg" alt="মাওলানা মোঃ শামীম আহমদ" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-mosque"></i> ইসলামিক শিক্ষা</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">মাওলানা মোঃ শামীম আহমদ</h3>
+                        <p class="teacher-en-name">Maulana Md. Shamim Ahmad</p>
+                        <span class="designation">শিক্ষক (ইসলামিক স্টাডিজ)</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>দাওরায়ে হাদিস, B.A &amp; M.A (ইসলামিক স্টাডিজ), কামিল ডাবল (তাফসীর ও ফিকহ)</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-certificate"></i> নূরানী বোর্ড চট্টগ্রাম প্রশিক্ষিত
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ০৬: ক্বারী মাওলানা আহমদ -->
+                <div class="teacher-card" data-category="islamic noorani">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Ahamed.jpeg" alt="ক্বারী মাওলানা আহমদ" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-microphone-lines"></i> ক্বিরাত ও তাজবীদ</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">ক্বারী মাওলানা আহমদ</h3>
+                        <p class="teacher-en-name">Kari Mawlana Ahmad</p>
+                        <span class="designation">ক্বারী ও শিক্ষক</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>দাওরায়ে হাদিস (আরবি), নূরানী টিচার্স ট্রেনিংপ্রাপ্ত</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-quran"></i> সহীহ মাখরাজ ও তাজবীদ শিক্ষা
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ০৭: মোঃ আব্দুল করিম -->
                 <div class="teacher-card" data-category="general">
-                    <div class="teacher-img-wrapper">
-                        <img src="660523549_122164480100920351_105313918779376057_n.jpg" alt="সমন্বয়ক">
-                        <span class="role-badge">জেনারেল ও আইটি</span>
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/A. Karim.jpeg" alt="মোঃ আব্দুল করিম" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-language"></i> ইংরেজি বিভাগ</span>
+                        </div>
                     </div>
                     <div class="teacher-info">
-                        <h3>ইনস্ট্রাক্টর মোঃ মোজাম্মেল হক</h3>
-                        <span class="designation">আইটি ও জেনারেল সমন্বয়ক</span>
+                        <h3 class="teacher-name">মোঃ আব্দুল করিম</h3>
+                        <p class="teacher-en-name">Md. Abdul Karim</p>
+                        <span class="designation">সিনিয়র শিক্ষক (ইংরেজি)</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.A and M.A (English) with B.Ed</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-book-open"></i> ইংরেজি ভাষা, ব্যাকরণ ও সাহিত্য
+                        </div>
                     </div>
                 </div>
 
-                <div class="teacher-card" data-category="nurani">
-                    <div class="teacher-img-wrapper">
-                        <img src="666507584_122164480304920351_1212670704756516570_n.jpg" alt="শিক্ষিকা">
-                        <span class="role-badge">নূরানী সেকশন</span>
+                <!-- শিক্ষক ০৮: মোঃ শোয়েব হোসেন -->
+                <div class="teacher-card" data-category="general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Shoaib.jpeg" alt="মোঃ শোয়েব হোসেন" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-square-root-variable"></i> গণিত বিভাগ</span>
+                        </div>
                     </div>
                     <div class="teacher-info">
-                        <h3>আলেমা শারমিন আক্তার</h3>
-                        <span class="designation">নূরানী ও সাহিত্য ইনস্ট্রাক্টর</span>
+                        <h3 class="teacher-name">মোঃ শোয়েব হোসেন</h3>
+                        <p class="teacher-en-name">Md. Shoaib Hossain</p>
+                        <span class="designation">সিনিয়র শিক্ষক (গণিত)</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.Sc and M.Sc (Mathematics)</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-calculator"></i> সাধারণ ও উচ্চতর গণিত
+                        </div>
                     </div>
                 </div>
+
+                <!-- শিক্ষক ০৯: মোছলেমা খাতুন (শম্পা) -->
+                <div class="teacher-card" data-category="general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Sompa.jpeg" alt="মোছলেমা খাতুন (শম্পা)" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-dna"></i> বিজ্ঞান বিভাগ</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">মোছলেমা খাতুন (শম্পা)</h3>
+                        <p class="teacher-en-name">Moslama Khatun</p>
+                        <span class="designation">শিক্ষিকা (বিজ্ঞান ও বায়োলজি)</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.Sc and M.Sc (Zoology)</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-flask-vial"></i> সাধারণ বিজ্ঞান ও প্রাণিবিদ্যা
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১০: সিরাজুম মুনিরা পিয়া -->
+                <div class="teacher-card" data-category="general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Piya.jpeg" alt="সিরাজুম মুনিরা পিয়া" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-earth-asia"></i> সামাজিক বিজ্ঞান</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">সিরাজুম মুনিরা পিয়া</h3>
+                        <p class="teacher-en-name">Shirajum Munira Piya</p>
+                        <span class="designation">সহকারী শিক্ষিকা</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.S.S &amp; M.S.S in Anthropology</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-users"></i> নৃবিজ্ঞান ও বাংলাদেশ-বিশ্বপরিচয়
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১১: শারমিন আক্তার সূচনা -->
+                <div class="teacher-card" data-category="general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Suchona.jpeg" alt="শারমিন আক্তার সূচনা" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-spell-check"></i> ইংরেজি শাখা</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">শারমিন আক্তার সূচনা</h3>
+                        <p class="teacher-en-name">Sharmin Akter Suchona</p>
+                        <span class="designation">সহকারী শিক্ষিকা (ইংরেজি)</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.A in English</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-comments"></i> প্রাথমিক ইংরেজি ও স্পোকেন
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১২: নুসরাত জাহান শায়মা -->
+                <div class="teacher-card" data-category="general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Nusrat.jpeg" alt="নুসরাত জাহান শায়মা" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-landmark"></i> মানবিক শাখা</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">নুসরাত জাহান শায়মা</h3>
+                        <p class="teacher-en-name">Nusrat Jahan Shaima</p>
+                        <span class="designation">সহকারী শিক্ষিকা</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.S.S (Political Science)</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-book"></i> রাষ্ট্রবিজ্ঞান ও সাধারণ বিষয়
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১৩: মোছাঃ উম্মে কুলসুম -->
+                <div class="teacher-card" data-category="general">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Qulsum.jpeg" alt="মোছাঃ উম্মে কুলসুম" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-chart-line"></i> ব্যবসায় ও সমাজ</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">মোছাঃ উম্মে কুলসুম</h3>
+                        <p class="teacher-en-name">Mst. Umme Kulsum</p>
+                        <span class="designation">সহকারী শিক্ষিকা</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>B.S.S (Social Science), M.B.A</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-briefcase"></i> সামাজিক বিজ্ঞান ও ব্যবসায় শিক্ষা
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১৪: হালিমা খাতুন -->
+                <div class="teacher-card" data-category="noorani">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Halima.jpeg" alt="হালিমা খাতুন" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-child-reaching"></i> নূরানী শাখা</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">হালিমা খাতুন</h3>
+                        <p class="teacher-en-name">Halima Khatun</p>
+                        <span class="designation">সহকারী শিক্ষিকা</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-certificate"></i>
+                            <span>প্রাক-প্রাথমিক ও নূরানী শিশু শিক্ষা প্রশিক্ষণপ্রাপ্ত</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-book-quran"></i> নূরানী কায়দা ও নাজেরা
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১৫: মুজাইনা আক্তার -->
+                <div class="teacher-card" data-category="noorani">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Mojaina.jpeg" alt="মুজাইনা আক্তার" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-palette"></i> প্লে ও নার্সারি</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">মুজাইনা আক্তার</h3>
+                        <p class="teacher-en-name">Mojaina Akter</p>
+                        <span class="designation">সহকারী শিক্ষিকা</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-certificate"></i>
+                            <span>শিশু মনোবিকাশ ও প্রাক-প্রাথমিক প্রশিক্ষণপ্রাপ্ত</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-shapes"></i> বর্ণমালা, ড্রয়িং ও প্রাথমিক শিখন
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শিক্ষক ১৬: মল্লিকা খাতুন -->
+                <div class="teacher-card" data-category="noorani">
+                    <div class="teacher-card-top">
+                        <div class="teacher-img-wrapper">
+                            <img src="Teachers/Mollika.jpeg" alt="মল্লিকা খাতুন" loading="lazy">
+                            <span class="role-badge"><i class="fa-solid fa-heart"></i> শিশু যত্ন ও শিষ্টাচার</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">মল্লিকা খাতুন</h3>
+                        <p class="teacher-en-name">Mollika Khatun</p>
+                        <span class="designation">সহকারী শিক্ষিকা</span>
+                        <div class="qualification-box">
+                            <i class="fa-solid fa-certificate"></i>
+                            <span>প্রাক-প্রাথমিক পাঠদান ও নৈতিক শিষ্টাচার প্রশিক্ষণপ্রাপ্ত</span>
+                        </div>
+                        <div class="teacher-dept-tag">
+                            <i class="fa-solid fa-seedling"></i> জুনিয়র কেয়ার ও ইসলামী শিষ্টাচার
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <div class="text-center mt-5">
-                <a href="#contact" class="btn btn-glow">যোগাযোগ করুন <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-glow">শিক্ষকমণ্ডলীর সাথে যোগাযোগ করুন <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -548,7 +880,7 @@
                     <div class="gallery-overlay"><span>কম্পিউটার ও আইটি ল্যাব</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="481956147_122224472336198992_4598616577624013895_n.jpg" alt="মেধা অন্বেষণ প্রোগ্রাম">
+                    <img src="645251950_122159858528920351_6976080672346590253_n.jpg" alt="মেধা অন্বেষণ প্রোগ্রাম">
                     <div class="gallery-overlay"><span>মেধা অন্বেষণ ও সাংস্কৃতিক অনুষ্ঠান</span></div>
                 </div>
                 <div class="gallery-item">
@@ -680,6 +1012,7 @@
                         <option value="আধুনিক জেনারেল সিলেবাস">আধুনিক জেনারেল সিলেবাস</option>
                         <option value="স্কিল ডেভেলপমেন্ট বিভাগ">স্কিল ডেভেলপমেন্ট বিভাগ (কম্পিউটার ও স্পোকেন)</option>
                         <option value="কিতাব ও আরবি সাহিত্য">কিতাব ও আরবি সাহিত্য</option>
+                        <option value="প্লে ও প্রাক-প্রাথমিক বিভাগ">প্লে ও প্রাক-প্রাথমিক বিভাগ</option>
                     </select>
                 </div>
                 <button type="submit" class="btn btn-glow btn-full"><i class="fa-solid fa-check"></i> জমা দিন</button>
@@ -717,6 +1050,7 @@
                     <li><a href="#admission-notice">ভর্তি তথ্য</a></li>
                     <li><a href="#features">বৈশিষ্ট্যসমূহ</a></li>
                     <li><a href="#courses">বিভাগসমূহ</a></li>
+                    <li><a href="#teachers">শিক্ষকমণ্ডলী</a></li>
                     <li><a href="#contact">যোগাযোগ</a></li>
                 </ul>
             </div>
@@ -726,8 +1060,8 @@
                 <p><i class="fa-solid fa-location-dot"></i> আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া-৫৮০০</p>
                 <p><i class="fa-solid fa-phone"></i> 01713-976768, +880 1300-996067</p>
                 <p><i class="fa-solid fa-envelope"></i> arrajiintmadrasah@gmail.com</p>
-                <p><i class="fa-solid fa-globe"></i> <a href="https://arrajiintmadrasah.com" target="_blank" style="color: var(--accent-gold-light);">arrajiintmadrasah.com</a></p>
-                <p><i class="fa-brands fa-facebook"></i> <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" style="color: var(--accent-gold-light);">facebook.com/arrajiinmadrasah</a></p>
+                <p><i class="fa-solid fa-globe"></i> <a href="https://arrajiintmadrasah.com" target="_blank" rel="noopener noreferrer" class="footer-link-gold">arrajiintmadrasah.com</a></p>
+                <p><i class="fa-brands fa-facebook"></i> <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer" class="footer-link-gold">facebook.com/arrajiinmadrasah</a></p>
             </div>
         </div>
 

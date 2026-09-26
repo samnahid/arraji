@@ -983,99 +983,233 @@ img {
     max-height: 180px;
 }
 
-/* ১৪. শিক্ষক ফিল্টার সেকশন */
+/* ১৪. শিক্ষক ফিল্টার সেকশন (Teachers Filter & Profile Cards) */
+.teachers-section {
+    background: var(--bg-main);
+    position: relative;
+}
+
 .teacher-filter-pills {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 34px;
+    margin-bottom: 38px;
 }
 
 .filter-btn {
-    padding: 8px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
     background: #ffffff;
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-subtle);
     color: var(--text-muted);
     border-radius: var(--radius-full);
     font-family: var(--font-family);
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     font-weight: 700;
     cursor: pointer;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
 }
 
+.filter-btn i {
+    font-size: 0.92rem;
+    color: var(--accent-gold-dark);
+    transition: var(--transition);
+}
+
 .filter-btn:hover, .filter-btn.active {
-    background: var(--primary-green);
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
     color: #ffffff;
     border-color: var(--primary-green);
-    box-shadow: 0 4px 12px rgba(12, 90, 65, 0.2);
+    box-shadow: 0 6px 18px rgba(12, 90, 65, 0.25);
+    transform: translateY(-2px);
+}
+
+.filter-btn:hover i, .filter-btn.active i {
+    color: #ffffff;
 }
 
 .teachers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 24px;
 }
 
 .teacher-card {
     background: #ffffff;
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid rgba(12, 90, 65, 0.12);
+    border-top: 3.5px solid var(--accent-gold);
     border-radius: var(--radius-md);
-    padding: 24px;
+    padding: 24px 20px 20px;
     text-align: center;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
 }
 
 .teacher-card:hover {
     border-color: var(--accent-gold);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
+    border-top-color: var(--primary-green);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 35px rgba(12, 90, 65, 0.14);
+}
+
+/* স্পেশাল লিডারশিপ কার্ড (ভাইস প্রিন্সিপাল ও কো-অর্ডিনেটর) */
+.teacher-card.leadership-card {
+    background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+    border-color: rgba(197, 155, 39, 0.35);
+    border-top: 4px solid var(--accent-gold);
+    box-shadow: 0 6px 20px rgba(197, 155, 39, 0.12);
+}
+
+.teacher-card-top {
+    position: relative;
+    margin-bottom: 12px;
 }
 
 .teacher-img-wrapper {
-    width: 90px;
-    height: 90px;
-    margin: 0 auto 14px;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
     border-radius: 50%;
     overflow: hidden;
-    border: 2.5px solid var(--accent-gold);
+    border: 3px solid var(--accent-gold);
+    box-shadow: 0 0 0 4px rgba(12, 90, 65, 0.08);
     position: relative;
+    background: #f1ede4;
 }
 
 .teacher-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
+    transition: transform 0.4s ease;
+}
+
+.teacher-card:hover .teacher-img-wrapper img {
+    transform: scale(1.08);
 }
 
 .role-badge {
     position: absolute;
-    bottom: -4px;
+    bottom: -6px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--primary-green);
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
     color: #ffffff;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    padding: 2px 10px;
+    padding: 3px 12px;
     border-radius: var(--radius-full);
     white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(12, 90, 65, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 2;
 }
 
-.teacher-info h3 {
-    font-size: 1.05rem;
+.role-badge i {
+    font-size: 0.68rem;
+    margin-right: 3px;
+    color: var(--accent-gold-light);
+}
+
+.teacher-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.teacher-name {
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--primary-green-dark);
-    margin-bottom: 4px;
+    margin-top: 6px;
+    margin-bottom: 2px;
+    line-height: 1.35;
+}
+
+.teacher-en-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
 }
 
 .teacher-info .designation {
-    font-size: 0.82rem;
+    display: inline-block;
+    align-self: center;
+    font-size: 0.85rem;
+    font-weight: 700;
     color: var(--accent-gold-dark);
+    background: rgba(197, 155, 39, 0.12);
+    border: 1px solid rgba(197, 155, 39, 0.25);
+    padding: 3px 14px;
+    border-radius: var(--radius-full);
+    margin-bottom: 12px;
+}
+
+.qualification-box {
+    background: #fcfbfa;
+    border: 1px dashed rgba(12, 90, 65, 0.18);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
     font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-grow: 1;
+}
+
+.qualification-box i {
+    color: var(--primary-green);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.teacher-dept-tag {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(12, 90, 65, 0.08);
+}
+
+.teacher-dept-tag i {
+    color: var(--accent-gold);
+    font-size: 0.82rem;
+}
+
+/* স্মুথ কার্ড অ্যানিমেশন */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ১৫. গ্যালারি সেকশন */

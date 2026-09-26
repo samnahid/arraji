@@ -67,12 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const filter = button.getAttribute('data-filter');
 
-            // কার্ড ফিল্টারিং অ্যানিমেশন
+            // কার্ড ফিল্টারিং অ্যানিমেশন ও স্মুথ ট্রানজিশন
             teacherCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.4s ease';
+                const categoryAttr = card.getAttribute('data-category') || '';
+                const categories = categoryAttr.split(' ');
+                
+                if (filter === 'all' || categories.includes(filter)) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'fadeIn 0.35s ease forwards';
                 } else {
                     card.style.display = 'none';
                 }
