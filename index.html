@@ -35,24 +35,49 @@
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-info">
-                <span><i class="fa-solid fa-location-dot"></i> আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া-৫৮০০</span>
-                <span><i class="fa-solid fa-phone"></i> 01713-976768, +880 1300-996067</span>
-                <span><i class="fa-solid fa-envelope"></i> arrajiintmadrasah@gmail.com</span>
+                <!-- লোকেশন বিবরণ (ডেস্কটপ ও বড় ট্যাবলেটে দৃশ্যমান) -->
+                <span class="top-info-item top-location">
+                    <i class="fa-solid fa-location-dot"></i> 
+                    <span>জলেশ্বরীতলা (প্রধান ক্যাম্পাস) ও সাবগ্রাম শাখা, বগুড়া</span>
+                </span>
+                <!-- হটলাইন ১ (সব ডিভাইসে প্রধান ক্লিকেবল কল অ্যাকশন) -->
+                <a href="tel:01713976768" class="top-info-item top-hotline" title="জরুরি ভর্তি ও তথ্য হটলাইন">
+                    <i class="fa-solid fa-phone-volume"></i> 
+                    <span class="hotline-text"><span class="hotline-label">হটলাইন:</span> <strong>01713-976768</strong></span>
+                </a>
+                <!-- হটলাইন ২ (বড় স্ক্রিনে দৃশ্যমান) -->
+                <a href="tel:+8801300996067" class="top-info-item top-phone-alt" title="বিকল্প মোবাইল নম্বর">
+                    <i class="fa-solid fa-phone"></i> 
+                    <span>+880 1300-996067</span>
+                </a>
+                <!-- অফিসিয়াল ইমেইল (বড় স্ক্রিনে দৃশ্যমান) -->
+                <a href="mailto:arrajiintmadrasah@gmail.com" class="top-info-item top-email" title="অফিসিয়াল ইমেইল যোগাযোগ">
+                    <i class="fa-solid fa-envelope"></i> 
+                    <span>arrajiintmadrasah@gmail.com</span>
+                </a>
             </div>
+
+            <!-- সোশ্যাল মিডিয়া ও ম্যাপস দ্রুত অ্যাকশন আইকন -->
             <div class="top-social">
-                <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" title="ফেসবুক পেজ"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://arrajiintmadrasah.com" target="_blank" title="অফিশিয়াল ওয়েবসাইট"><i class="fa-solid fa-globe"></i></a>
-                <a href="https://wa.me/8801713976768" target="_blank" title="হোয়াটসঅ্যাপ"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" rel="noopener noreferrer" class="social-icon-btn top-map-btn" title="সাবগ্রাম শাখা গুগল ম্যাপস লোকেশন" aria-label="গুগল ম্যাপস">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </a>
+                <a href="https://wa.me/8801713976768" target="_blank" rel="noopener noreferrer" class="social-icon-btn top-wa-btn" title="সরাসরি হোয়াটসঅ্যাপে বার্তা পাঠান" aria-label="হোয়াটসঅ্যাপ">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer" class="social-icon-btn top-fb-btn" title="অফিসিয়াল ফেসবুক পেজ" aria-label="ফেসবুক পেজ">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- ২. প্রধান নেভিগেশন বার (হেডার মেনু ও ব্র্যান্ড লোগো) -->
+    <!-- ২. প্রধান নেভিগেশন বার (হেডার মেনু, ব্র্যান্ড লোগো ও মোবাইল ড্রয়ার) -->
     <header class="main-header" id="mainHeader">
         <div class="container navbar">
-            <a href="#" class="brand-logo">
+            <a href="#" class="brand-logo" title="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা — হোম">
                 <!-- আর রাজী ইন্টারন্যাশনাল মাদ্রাসা লোগো -->
-                <img src="logo.jpg" alt="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা লোগো" class="logo-img">
+                <img src="logo.jpg" alt="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা লোগো" class="logo-img" width="48" height="48">
                 <div class="logo-text">
                     <span class="arabic-sub font-arabic">المَدْرَسَةُ الرَّاجِيّة الدُّوَلِيَّة</span>
                     <span class="title-main">আর রাজী ইন্টারন্যাশনাল মাদ্রাসা</span>
@@ -60,28 +85,85 @@
                 </div>
             </a>
 
-            <!-- নেভিগেশন লিংকসমূহ -->
-            <nav class="nav-links" id="navLinks">
-                <a href="#home" class="nav-item active">হোম</a>
-                <a href="#about" class="nav-item">আমাদের সম্পর্কে</a>
-                <a href="#admission-notice" class="nav-item">ভর্তি তথ্য</a>
-                <a href="#features" class="nav-item">বৈশিষ্ট্যসমূহ</a>
-                <a href="#courses" class="nav-item">বিভাগসমূহ</a>
-                <a href="#teachers" class="nav-item">শিক্ষকমণ্ডলী</a>
-                <a href="#gallery" class="nav-item">গ্যালারি</a>
-                <a href="#contact" class="nav-item">যোগাযোগ</a>
+            <!-- নেভিগেশন লিংকসমূহ (ডেস্কটপ মেনু এবং মোবাইল স্লাইড-ইন ড্রয়ার) -->
+            <nav class="nav-links" id="navLinks" aria-label="প্রধান নেভিগেশন মেনু">
+                <!-- মোবাইল ড্রয়ার হেডার (শুধুমাত্র ছোট স্ক্রিনে কার্যকর) -->
+                <div class="drawer-header">
+                    <div class="drawer-brand">
+                        <img src="logo.jpg" alt="আর রাজী মাদ্রাসা" class="drawer-logo-img" width="36" height="36">
+                        <div class="drawer-brand-text">
+                            <span class="drawer-title">আর রাজী মাদ্রাসা</span>
+                            <span class="drawer-sub font-arabic">المَدْرَسَةُ الرَّاجِيّة</span>
+                        </div>
+                    </div>
+                    <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="মেনু বন্ধ করুন" type="button">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- মেনু লিংক লিস্ট -->
+                <div class="nav-menu-list">
+                    <a href="#home" class="nav-item active"><i class="fa-solid fa-house nav-icon"></i><span>হোম</span></a>
+                    <a href="#about" class="nav-item"><i class="fa-solid fa-school nav-icon"></i><span>আমাদের সম্পর্কে</span></a>
+                    <a href="#admission-notice" class="nav-item"><i class="fa-solid fa-file-pen nav-icon"></i><span>ভর্তি তথ্য</span></a>
+                    <a href="#features" class="nav-item"><i class="fa-solid fa-award nav-icon"></i><span>বৈশিষ্ট্যসমূহ</span></a>
+                    <a href="#courses" class="nav-item"><i class="fa-solid fa-book-open-reader nav-icon"></i><span>বিভাগসমূহ</span></a>
+                    <a href="#teachers" class="nav-item"><i class="fa-solid fa-chalkboard-user nav-icon"></i><span>শিক্ষকমণ্ডলী</span></a>
+                    <a href="#gallery" class="nav-item"><i class="fa-solid fa-images nav-icon"></i><span>গ্যালারি</span></a>
+                    <a href="#contact" class="nav-item"><i class="fa-solid fa-headset nav-icon"></i><span>যোগাযোগ</span></a>
+                </div>
+
+                <!-- মোবাইল ড্রয়ার ফুটার (যোগাযোগ কার্ড ও অনলাইন ভর্তি অ্যাকশন) -->
+                <div class="drawer-footer">
+                    <button class="btn btn-primary drawer-reg-btn" onclick="openAdmissionModal()">
+                        <i class="fa-solid fa-user-plus"></i> অনলাইনে ভর্তি রেজিস্ট্রেশন
+                    </button>
+
+                    <div class="drawer-contact-card">
+                        <div class="drawer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>ক্যাম্পাস:</strong> জলেশ্বরীতলা (প্রধান ক্যাম্পাস) ও সাবগ্রাম শাখা, বগুড়া
+                            </div>
+                        </div>
+                        <div class="drawer-contact-item">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <div>
+                                <a href="tel:01713976768">01713-976768</a>, <a href="tel:+8801300996067">+880 1300-996067</a>
+                            </div>
+                        </div>
+                        <div class="drawer-contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <a href="mailto:arrajiintmadrasah@gmail.com">arrajiintmadrasah@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drawer-social-strip">
+                        <a href="https://wa.me/8801713976768" target="_blank" rel="noopener noreferrer" class="d-soc-btn d-wa" title="হোয়াটসঅ্যাপ"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer" class="d-soc-btn d-fb" title="ফেসবুক"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" rel="noopener noreferrer" class="d-soc-btn d-map" title="গুগল ম্যাপস"><i class="fa-solid fa-map-location-dot"></i></a>
+                    </div>
+                </div>
             </nav>
 
-            <!-- নেভিগেশন অ্যাকশন ও মোবাইল মেনু টগল -->
+            <!-- নেভিগেশন অ্যাকশন ও মোবাইল মেনু টগল বাটন -->
             <div class="nav-actions">
-                <button class="btn btn-primary open-modal-btn" onclick="openAdmissionModal()">
-                    <i class="fa-solid fa-user-plus"></i> রেজিস্ট্রেশন
+                <button class="btn btn-primary open-modal-btn nav-btn-reg" onclick="openAdmissionModal()" title="অনলাইন ভর্তি রেজিস্ট্রেশন">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span class="reg-btn-text">রেজিস্ট্রেশন</span>
                 </button>
-                <button class="hamburger-menu" id="hamburgerMenu" aria-label="মোবাইল মেনু খুলুন বা বন্ধ করুন" aria-expanded="false">
-                    <i class="fa-solid fa-bars"></i>
+                <button class="hamburger-menu" id="hamburgerMenu" aria-label="মোবাইল মেনু খুলুন বা বন্ধ করুন" aria-expanded="false" type="button">
+                    <span class="hamburger-bar bar-1"></span>
+                    <span class="hamburger-bar bar-2"></span>
+                    <span class="hamburger-bar bar-3"></span>
                 </button>
             </div>
         </div>
+
+        <!-- মোবাইল মেনু ব্যাকড্রপ ওভারলে -->
+        <div class="nav-overlay" id="navOverlay"></div>
     </header>
 
     <!-- ৩. লাইভ নিউজ মার্কি (News & Notice Marquee Ticker Bar) -->
@@ -92,13 +174,13 @@
             </div>
             <div class="ticker-content">
                 <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
-                    ✨ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা — ইসলামী শিক্ষা, আধুনিক সিলেবাস, ইংরেজি ও স্কিল ডেভেলপমেন্টের সমন্বয়ে নতুন সেশনের ভর্তি চলছে! হটলাইন: 01713-976768, +880 1300-996067
+                    ✨ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা — জলেশ্বরীতলা প্রধান ক্যাম্পাস ও নতুন সাবগ্রাম শাখায় ভর্তি চলছে! আলহামদুলিল্লাহ, সাবগ্রাম শাখা এখন গুগল ম্যাপসে যুক্ত হয়েছে। যোগাযোগ: 01713-976768, +880 1300-996067
                 </marquee>
             </div>
         </div>
     </div>
 
-    <!-- ৪. হিরো সেকশন (Hero Banner With Pill Tabs & Dynamic Graphic) -->
+    <!-- ৪. হিরো সেকশন (Hero Banner With Pill Tabs & Real Campus Photo) -->
     <section class="hero-section" id="home">
         <div class="glow-orb orb-1"></div>
         <div class="glow-orb orb-2"></div>
@@ -116,14 +198,15 @@
                     ইসলামী শিক্ষা, আধুনিক সিলেবাস, ইংরেজি ও স্কিল ডেভেলপমেন্টে আমাদের বিশেষ গুরুত্ব। আমরা গড়ে তুলি বিশ্বাস, দক্ষতা ও জ্ঞানে সমৃদ্ধ আগামী প্রজন্ম।
                 </p>
 
-                <!-- হিরো সিটিএ বাটন ও ভিডিও প্লে বাটন -->
+                <!-- হিরো সিটিএ বাটন ও ফেসবুক ভিডিও বাটন -->
                 <div class="hero-buttons">
                     <button class="btn btn-glow" onclick="openAdmissionModal()">
                         <i class="fa-solid fa-pen-to-square"></i> রেজিস্ট্রেশন করুন
                     </button>
-                    <a class="btn btn-play" href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer">
-                        <div class="play-icon-box"><i class="fa-solid fa-circle-play"></i></div>
-                        <span>ভিডিও দেখুন</span>
+                    <!-- ফেসবুক অফিসিয়াল ভিডিও লিংক -->
+                    <a class="btn btn-play" href="https://www.facebook.com/arrajiinmadrasah/videos/" target="_blank" rel="noopener noreferrer">
+                        <div class="play-icon-box"><i class="fa-brands fa-facebook"></i></div>
+                        <span>ফেসবুক ভিডিও দেখুন</span>
                     </a>
                 </div>
 
@@ -167,14 +250,22 @@
                 </div>
             </div>
 
-            <!-- হিরো ইলাস্ট্রেশন (ইসলামিক নাইট স্কাই ও ব্যানার ফটো) -->
+            <!-- হিরো ফটো কার্ড (আসল ক্যাম্পাসের প্রাণবন্ত শ্রেণিকক্ষ ও ব্যানার) -->
             <div class="hero-graphic">
                 <div class="illustration-box">
                     <div class="crescent-moon"></div>
                     <div class="stars-particle"></div>
-                    <!-- আর রাজী ব্যানার পিকচার -->
-                    <img src="banner.jpg" alt="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা ব্যানার" class="hero-main-illustration">
+                    <!-- আসল ক্লাসরুম ফটো ও ফ্রেম -->
+                    <img src="class room 1.jpg" alt="আর রাজী ইন্টারন্যাশনাল মাদ্রাসা প্রাণবন্ত ক্লাসরুম" class="hero-main-illustration">
                     <div class="illustration-glow-ring"></div>
+                    <!-- ট্রাস্ট ফ্লোটিং ব্যাজ -->
+                    <div class="hero-trust-badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <strong>বগুড়া শহরের শীর্ষ ক্যাম্পাস</strong>
+                            <small>শীতাতপ নিয়ন্ত্রিত আধুনিক শ্রেণিকক্ষ</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -186,46 +277,47 @@
             <div class="admission-grid">
                 <!-- ভর্তি তথ্য কার্ড -->
                 <div class="admission-card">
-                    <span class="badge-tag">আবাসিক / অনাবাসিক</span>
-                    <h2 class="admission-heading">ভর্তি চলছে!</h2>
+                    <span class="badge-tag">আবাসিক / অনাবাসিক ও ডে-কেয়ার</span>
+                    <h2 class="admission-heading">ভর্তি চলছে — দুটি শাখায়!</h2>
                     <div class="admission-details">
-                        <p><i class="fa-solid fa-check-circle"></i> <strong>শিক্ষা ব্যবস্থা:</strong> সুন্নাহভিত্তিক ইসলামী শিক্ষা ও আধুনিক মাল্টিমিডিয়া কারিকুলাম</p>
-                        <p><i class="fa-solid fa-location-dot"></i> <strong>অবস্থান:</strong> আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া</p>
-                        <p class="fee-text"><i class="fa-solid fa-phone"></i> বিস্তারিত তথ্য ও ভর্তি ফরম সংগ্রহের জন্য কল করুন: 01713-976768 অথবা +880 1300-996067</p>
+                        <p><i class="fa-solid fa-check-circle"></i> <strong>শিক্ষা ব্যবস্থা:</strong> সুন্নাহভিত্তিক দ্বীনি শিক্ষা ও আধুনিক মাল্টিমিডিয়া কারিকুলাম</p>
+                        <p><i class="fa-solid fa-building"></i> <strong>প্রধান ক্যাম্পাস:</strong> আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া</p>
+                        <p><i class="fa-solid fa-map-pin"></i> <strong>নতুন শাখা:</strong> সাবগ্রাম, বগুড়া (<a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" class="text-gold-underline">গুগল ম্যাপসে দেখুন ও রিভিউ দিন <i class="fa-solid fa-arrow-up-right-from-square"></i></a>)</p>
+                        <p class="fee-text"><i class="fa-solid fa-phone"></i> বিস্তারিত তথ্য ও ভর্তি ফরমের জন্য কল করুন: <a href="tel:01713976768">01713-976768</a> অথবা <a href="tel:+8801300996067">+880 1300-996067</a></p>
                     </div>
                     <button class="btn btn-glow mt-4" onclick="openAdmissionModal()">
-                        <i class="fa-solid fa-graduation-cap"></i> অনলাইন রেজিস্ট্রেশন
+                        <i class="fa-solid fa-graduation-cap"></i> অনলাইন রেজিস্ট্রেশন ফরম
                     </button>
                 </div>
 
-                <!-- মাদ্রাসার সমসাময়িক পরিসংখ্যান কাউন্টার গ্রিড (Stats Grid) -->
+                <!-- মাদ্রাসার সমসাময়িক পরিসংখ্যান কাউন্টার গ্রিড (Stats Grid - Reconciled & Contextualized) -->
                 <div class="stats-counter-grid">
                     <div class="counter-box">
                         <div class="counter-icon purple-icon"><i class="fa-solid fa-users"></i></div>
                         <div class="counter-info">
                             <h2><span class="counter" data-target="500">0</span> +</h2>
-                            <p>শিক্ষার্থী</p>
+                            <p><strong>শিক্ষার্থী</strong><br><small style="font-size:0.75rem; color:var(--text-dim);">নূরানী, হিফজ ও জেনারেল</small></p>
                         </div>
                     </div>
                     <div class="counter-box">
                         <div class="counter-icon green-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
                         <div class="counter-info">
                             <h2><span class="counter" data-target="35">0</span> +</h2>
-                            <p>দক্ষ শিক্ষক</p>
+                            <p><strong>শিক্ষক ও স্টাফ</strong><br><small style="font-size:0.75rem; color:var(--text-dim);">মূল শিক্ষক, মুয়াল্লিম ও কর্মী</small></p>
                         </div>
                     </div>
                     <div class="counter-box">
                         <div class="counter-icon gold-icon"><i class="fa-solid fa-people-roof"></i></div>
                         <div class="counter-info">
                             <h2><span class="counter" data-target="450">0</span> +</h2>
-                            <p>অভিভাবক</p>
+                            <p><strong>সন্তুষ্ট অভিভাবক</strong><br><small style="font-size:0.75rem; color:var(--text-dim);">আস্থাশীল অভিভাবক সমাজ</small></p>
                         </div>
                     </div>
                     <div class="counter-box">
                         <div class="counter-icon cyan-icon"><i class="fa-solid fa-award"></i></div>
                         <div class="counter-info">
                             <h2><span class="counter" data-target="100">0</span>%</h2>
-                            <p>গুণগত মান</p>
+                            <p><strong>মানসম্মত যত্ন</strong><br><small style="font-size:0.75rem; color:var(--text-dim);">নৈতিক ও নিবিড় তত্ত্বাবধান</small></p>
                         </div>
                     </div>
                 </div>
@@ -233,44 +325,172 @@
         </div>
     </section>
 
-    <!-- ৬. মাদ্রাসার বৈশিষ্ট্য সমূহ (Features Section) -->
+    <!-- ৬. মাদ্রাসার বৈশিষ্ট্য সমূহ (Features Section with Web Images) -->
     <section class="section features-section" id="features">
         <div class="container">
             <div class="section-header text-center">
+                <span class="badge-tag"><i class="fa-solid fa-star-and-crescent"></i> শ্রেষ্ঠত্বের কারণ</span>
                 <h2 class="section-title">মাদ্রাসার <span class="highlight-text">বিশেষ বৈশিষ্ট্যসমূহ</span></h2>
-                <p class="section-subtitle">কেন বেছে নেবেন আর রাজী ইন্টারন্যাশনাল মাদ্রাসা?</p>
+                <p class="section-subtitle">দ্বীনি মূল্যবোধ ও আধুনিক শিক্ষার অপূর্ব সমন্বয়ে কেন বেছে নেবেন আর রাজী ইন্টারন্যাশনাল মাদ্রাসা?</p>
             </div>
 
             <div class="features-grid">
+                <!-- বৈশিষ্ট্য ১: ইসলামী শিক্ষা ও সংস্কৃতি -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-kaaba"></i></div>
-                    <h3>ইসলামী শিক্ষা ও সংস্কৃতি</h3>
-                    <p>কুরআনুল কারীম, হাদীস ও প্রয়োজনীয় মাসআলা-মাসাইল শিক্ষাদানের মাধ্যমে নৈতিক চরিত্রের বিকাশ।</p>
+                    <div class="feature-thumb">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80" alt="ইসলামী শিক্ষা ও সংস্কৃতি - কুরআনুল কারীম" loading="lazy">
+                        <div class="feature-thumb-overlay"></div>
+                        <span class="feature-badge"><i class="fa-solid fa-kaaba"></i> দ্বীনি বুনিয়াদ</span>
+                        <div class="feature-icon-badge">
+                            <i class="fa-solid fa-book-quran"></i>
+                        </div>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">ইসলামী শিক্ষা ও সংস্কৃতি</h3>
+                        <p class="feature-card-desc">কুরআনুল কারীম, সহীহ তাজবীদ, হাদীস ও প্রয়োজনীয় মাসআলা-মাসাইল শিক্ষাদানের মাধ্যমে শিক্ষার্থীদের নৈতিক ও আধ্যাত্মিক চরিত্রের পূর্ণ বিকাশ।</p>
+                        <ul class="feature-tags-list">
+                            <li><i class="fa-solid fa-circle-check"></i> সহীহ মাখরাজ ও তাজবীদ শিক্ষা</li>
+                            <li><i class="fa-solid fa-circle-check"></i> আমপারা ও ৩ পারা সমপরিমাণ হিফজ</li>
+                            <li><i class="fa-solid fa-circle-check"></i> দৈনন্দিন সুন্নাহ ও আদব অনুশীলন</li>
+                        </ul>
+                    </div>
                 </div>
+
+                <!-- বৈশিষ্ট্য ২: আধুনিক সিলেবাস ও সচিত্র শিখন -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-book-open-reader"></i></div>
-                    <h3>আধুনিক সিলেবাস</h3>
-                    <p>জাতীয় ও আন্তর্জাতিক মানের সাধারণ শিক্ষা, গণিত ও বিজ্ঞান বিষয়ের সঠিক সমন্বয়।</p>
+                    <div class="feature-thumb">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="আধুনিক সিলেবাস ও শ্রেণিকক্ষ" loading="lazy">
+                        <div class="feature-thumb-overlay"></div>
+                        <span class="feature-badge"><i class="fa-solid fa-shapes"></i> আধুনিক কারিকুলাম</span>
+                        <div class="feature-icon-badge">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">আধুনিক ও সচিত্র সিলেবাস</h3>
+                        <p class="feature-card-desc">জাতীয় ও আন্তর্জাতিক মানের সাধারণ শিক্ষা, গণিত ও বিজ্ঞান বিষয়ের সমন্বয়ে অ্যাক্টিভিটি ভিত্তিক আধুনিক পাঠদান পদ্ধতি।</p>
+                        <ul class="feature-tags-list">
+                            <li><i class="fa-solid fa-circle-check"></i> সচিত্র ও প্রায়োগিক শিখন পদ্ধতি</li>
+                            <li><i class="fa-solid fa-circle-check"></i> আধুনিক গণিত ও বিজ্ঞান শিক্ষা</li>
+                            <li><i class="fa-solid fa-circle-check"></i> সৃজনশীল মেধা ও মনন উন্নয়ন</li>
+                        </ul>
+                    </div>
                 </div>
+
+                <!-- বৈশিষ্ট্য ৩: ইংরেজি ও আরবি ভাষায় দক্ষতা -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-language"></i></div>
-                    <h3>ইংরেজি ভাষায় দক্ষতা</h3>
-                    <p>সহজ ও আধুনিক স্পোকেন ইংলিশ পদ্ধতি এবং বিশ্বমানের ইংরেজি ভাষা চর্চার ব্যবস্থা।</p>
+                    <div class="feature-thumb">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80" alt="ইংরেজি ও আরবি ভাষা দক্ষতা" loading="lazy">
+                        <div class="feature-thumb-overlay"></div>
+                        <span class="feature-badge"><i class="fa-solid fa-globe"></i> ট্রাইল্যাঙ্গুয়াল</span>
+                        <div class="feature-icon-badge">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">ইংরেজি ও আরবি ভাষা দক্ষতা</h3>
+                        <p class="feature-card-desc">সহজ ও আধুনিক পদ্ধতিতে স্পোকেন ইংলিশ এবং দৈনন্দিন আরবি ভাষায় অনর্গল কথোপকথনের বাস্তবমুখী বিশেষ প্রশিক্ষণ।</p>
+                        <ul class="feature-tags-list">
+                            <li><i class="fa-solid fa-circle-check"></i> ফ্লুয়েন্ট স্পোকেন ইংলিশ প্র্যাকটিস</li>
+                            <li><i class="fa-solid fa-circle-check"></i> প্র্যাকটিক্যাল আরবি কথোপকথন</li>
+                            <li><i class="fa-solid fa-circle-check"></i> উপস্থাপনা ও উপস্থিত বক্তৃতা ক্লাব</li>
+                        </ul>
+                    </div>
                 </div>
+
+                <!-- বৈশিষ্ট্য ৪: স্কিল ডেভেলপমেন্ট ও আইটি ল্যাব -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3>স্কিল ডেভেলপমেন্ট</h3>
-                    <p>শিক্ষার্থীদের জন্য বেসিক কম্পিউটার, তথ্যপ্রযুক্তি ও সৃজনশীল স্কিল তৈরির ক্লাসরুম।</p>
+                    <div class="feature-thumb">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="কম্পিউটার ও স্কিল ডেভেলপমেন্ট" loading="lazy">
+                        <div class="feature-thumb-overlay"></div>
+                        <span class="feature-badge"><i class="fa-solid fa-microchip"></i> ফিউচার রেডি</span>
+                        <div class="feature-icon-badge">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">কম্পিউটার ও স্কিল ল্যাব</h3>
+                        <p class="feature-card-desc">তথ্যপ্রযুক্তি বিপ্লবের সাথে তাল মেলাতে শিক্ষার্থীদের জন্য বেসিক কম্পিউটার অ্যাপ্লিকেশন ও উদ্ভাবনী স্কিল প্রশিক্ষণ।</p>
+                        <ul class="feature-tags-list">
+                            <li><i class="fa-solid fa-circle-check"></i> বেসিক কম্পিউটার ও আইটি দক্ষতা</li>
+                            <li><i class="fa-solid fa-circle-check"></i> টাইপিং ও অফিস সফটওয়্যার প্রশিক্ষণ</li>
+                            <li><i class="fa-solid fa-circle-check"></i> আধুনিক প্রেজেন্টেশন ও ডিজিটাল জ্ঞান</li>
+                        </ul>
+                    </div>
                 </div>
+
+                <!-- বৈশিষ্ট্য ৫: নিরাপদ ও শীতাতপ নিয়ন্ত্রিত ক্যাম্পাস -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-shield-cat"></i></div>
-                    <h3>নিরাপদ ও সুসজ্জিত ক্যাম্পাস</h3>
-                    <p>সিসি ক্যামেরা মনিটরিং ও মনোরম আধুনিক স্বাস্থ্যকর পরিবেশের নিশ্চয়তা।</p>
+                    <div class="feature-thumb">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="নিরাপদ ক্যাম্পাস ও আধুনিক ক্লাসরুম" loading="lazy">
+                        <div class="feature-thumb-overlay"></div>
+                        <span class="feature-badge"><i class="fa-solid fa-shield-halved"></i> ১০০% নিরাপদ</span>
+                        <div class="feature-icon-badge">
+                            <i class="fa-solid fa-fan"></i>
+                        </div>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">শীতাতপ নিয়ন্ত্রিত নিরাপদ ক্যাম্পাস</h3>
+                        <p class="feature-card-desc">প্রতিটি ক্লাসরুম শীতাতপ নিয়ন্ত্রিত (AC) এবং সমগ্র ক্যাম্পাস সার্বক্ষণিক সিসিটিভি ক্যামেরায় সুসংরক্ষিত ও মনোরম।</p>
+                        <ul class="feature-tags-list">
+                            <li><i class="fa-solid fa-circle-check"></i> সম্পূর্ণ শীতাতপ নিয়ন্ত্রিত (AC) ক্লাসরুম</li>
+                            <li><i class="fa-solid fa-circle-check"></i> ২৪/৭ সিসি ক্যামেরা সেন্ট্রাল মনিটরিং</li>
+                            <li><i class="fa-solid fa-circle-check"></i> পরিচ্ছন্ন, স্বাস্থ্যকর ও নিরিবিলি পরিবেশ</li>
+                        </ul>
+                    </div>
                 </div>
+
+                <!-- বৈশিষ্ট্য ৬: অভিজ্ঞ শিক্ষক ও হোমওয়ার্ক চাপমুক্ত যত্ন -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-user-graduate"></i></div>
-                    <h3>অভিজ্ঞ শিক্ষকমণ্ডলী</h3>
-                    <p>সুশিক্ষিত, আন্তরিক ও স্নেহশীল শিক্ষক-শিক্ষিকাবৃন্দ দ্বারা নিবিড় পাঠদান সুবিধা।</p>
+                    <div class="feature-thumb">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="অভিজ্ঞ শিক্ষকমণ্ডলী ও ব্যক্তিগত যত্ন" loading="lazy">
+                        <div class="feature-thumb-overlay"></div>
+                        <span class="feature-badge"><i class="fa-solid fa-heart"></i> স্নেহশীল কেয়ার</span>
+                        <div class="feature-icon-badge">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 class="feature-card-title">অভিজ্ঞ শিক্ষক ও চাপমুক্ত যত্ন</h3>
+                        <p class="feature-card-desc">ক্লাসের পড়া ক্লাসেই সম্পন্ন করার আধুনিক ব্যবস্থা, বাড়তি হোমওয়ার্কের চাপমুক্ত এবং স্নেহশীল শিক্ষকদের নিবিড় তদারকি।</p>
+                        <ul class="feature-tags-list">
+                            <li><i class="fa-solid fa-circle-check"></i> ক্লাসের পড়া ক্লাসেই সম্পন্ন</li>
+                            <li><i class="fa-solid fa-circle-check"></i> অপেক্ষাকৃত পিছিয়ে পড়াদের 'Extra Class'</li>
+                            <li><i class="fa-solid fa-circle-check"></i> প্রতি শ্রেণিতে অনূর্ধ্ব ৩০ শিক্ষার্থী</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- অতিরিক্ত প্রাতিষ্ঠানিক সুযোগ-সুবিধা স্ট্রিপ (Institutional Highlights Strip) -->
+            <div class="features-highlights-strip">
+                <div class="strip-item">
+                    <div class="strip-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                    <div class="strip-text">
+                        <h4>বৃহত্তম পাঠাগার</h4>
+                        <p>বগুড়ার সর্ববৃহৎ সমৃদ্ধ মাদ্রাসা লাইব্রেরি</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                    <div class="strip-text">
+                        <h4>হেলথ চেক-আপ</h4>
+                        <p>অভিজ্ঞ চিকিৎসকে প্রতি ৪ মাসে স্বাস্থ্য পরীক্ষা</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon"><i class="fa-solid fa-bed"></i></div>
+                    <div class="strip-text">
+                        <h4>আধুনিক হোস্টেল</h4>
+                        <p>দূরদূরান্তের ছাত্রদের নিরাপদ মানসম্মত আবাসন</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon"><i class="fa-solid fa-futbol"></i></div>
+                    <div class="strip-text">
+                        <h4>খেলাধুলা ও শরীরচর্চা</h4>
+                        <p>ইনডোর ও আউটডোর সুস্থ শারীরিক বিকাশ</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -371,10 +591,11 @@
         <div class="container">
             <div class="founder-card">
                 <div class="founder-img-box">
-                    <img src="645251950_122159858528920351_6976080672346590253_n.jpg" alt="আমাদের লক্ষ্য ও বার্তা" class="founder-img">
+                    <!-- প্রিন্সিপাল স্যারের ছবি -->
+                    <img src="sumon sir (principle).jpg" alt="প্রিন্সিপাল - আর রাজী ইন্টারন্যাশনাল মাদ্রাসা" class="founder-img" loading="lazy">
                     <div class="founder-badge-info">
-                        <h4>আর রাজী ইন্টারন্যাশনাল মাদ্রাসা</h4>
-                        <p>আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া</p>
+                        <h4>প্রিন্সিপাল</h4>
+                        <p>আর রাজী ইন্টারন্যাশনাল মাদ্রাসা, বগুড়া</p>
                     </div>
                 </div>
                 <div class="founder-content">
@@ -388,7 +609,7 @@
                         <span>"আমরা গড়ে তুলি বিশ্বাস, দক্ষতা ও জ্ঞানে সমৃদ্ধ আগামী প্রজন্ম।"</span>
                     </div>
                     <div class="founder-footer-name">
-                        <strong>পরিচালনা পর্ষদ</strong>
+                        <strong>প্রিন্সিপাল ও পরিচালনা পর্ষদ</strong>
                         <small>আর রাজী ইন্টারন্যাশনাল মাদ্রাসা, বগুড়া</small>
                     </div>
                 </div>
@@ -431,11 +652,11 @@
 
                     <div class="accordion-item">
                         <div class="accordion-header">
-                            <h4>০২. মাদ্রাসার অবস্থান ও ঠিকানা কোথায়?</h4>
+                            <h4>০২. মাদ্রাসার অবস্থান ও শাখা কয়টি?</h4>
                             <i class="fa-solid fa-chevron-down accordion-icon"></i>
                         </div>
                         <div class="accordion-body">
-                            <p>আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া-৫৮০০, বাংলাদেশ।</p>
+                            <p>আমাদের বর্তমানে ২টি ক্যাম্পাস রয়েছে — <strong>প্রধান ক্যাম্পাস:</strong> আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া। <strong>নতুন শাখা:</strong> সাবগ্রাম, বগুড়া (গুগল ম্যাপে অন্তর্ভুক্ত)।</p>
                         </div>
                     </div>
 
@@ -465,7 +686,7 @@
                             <i class="fa-solid fa-chevron-down accordion-icon"></i>
                         </div>
                         <div class="accordion-body">
-                            <p>আমাদের মোবাইল নম্বর: 01713-976768 ও +880 1300-996067। এবং ইমেইল: arrajiintmadrasah@gmail.com।</p>
+                            <p>আমাদের সরাসরি হটলাইন: <a href="tel:01713976768" class="text-gold-underline">01713-976768</a> ও <a href="tel:+8801300996067" class="text-gold-underline">+880 1300-996067</a>। এবং অফিশিয়াল ইমেইল: <a href="mailto:arrajiintmadrasah@gmail.com" class="text-gold-underline">arrajiintmadrasah@gmail.com</a>।</p>
                         </div>
                     </div>
                 </div>
@@ -479,12 +700,12 @@
             <div class="section-header text-center">
                 <span class="section-badge"><i class="fa-solid fa-chalkboard-user"></i> শিক্ষকমণ্ডলী</span>
                 <h2 class="section-title">আমাদের সুদক্ষ ও নিবেদিত <span class="highlight-text">শিক্ষকমণ্ডলী</span></h2>
-                <p class="section-subtitle">দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে আগামী প্রজন্ম গড়ার কারিগর আমাদের সুযোগ্য শিক্ষকমণ্ডলী</p>
+                <p class="section-subtitle">আমাদের সার্বিক ৩৫+ শিক্ষক ও স্টাফ টিমের মধ্যে এখানে মূল ১৬ জন অভিজ্ঞ ফ্যাকাল্টি মেম্বারের প্রোফাইল প্রদর্শিত হলো — যারা দ্বীনি ও আধুনিক পাঠদানে সরাসরি সম্পৃক্ত।</p>
             </div>
 
             <!-- ফিল্টার পিল বাটনসমূহ (Filter Pills) -->
             <div class="teacher-filter-pills">
-                <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-users"></i> সকল শিক্ষক (১৬)</button>
+                <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-users"></i> মূল ফ্যাকাল্টি (১৬ জন)</button>
                 <button class="filter-btn" data-filter="admin"><i class="fa-solid fa-user-tie"></i> প্রশাসন ও সমন্বয়</button>
                 <button class="filter-btn" data-filter="islamic"><i class="fa-solid fa-quran"></i> হিফজ ও ইসলামিক শিক্ষা</button>
                 <button class="filter-btn" data-filter="general"><i class="fa-solid fa-book-open"></i> সাধারণ ও বিষয়ভিত্তিক</button>
@@ -854,38 +1075,46 @@
         </div>
     </section>
 
-    <!-- ১১. গ্যালারি সেকশন (Campus Gallery Section) -->
+    <!-- ১১. গ্যালারি সেকশন (Campus Gallery Section - Real Campus Photos) -->
     <section class="section gallery-section" id="gallery">
         <div class="container">
             <div class="section-header text-center">
-                <h2 class="section-title">আমাদের <span class="highlight-text">গ্যালারি</span></h2>
-                <p class="section-subtitle">মাদ্রাসার পাঠদান, ল্যাব ও কার্যক্রমের মুহূর্তসমূহ</p>
+                <h2 class="section-title">আমাদের প্রাণবন্ত <span class="highlight-text">ক্যাম্পাস গ্যালারি</span></h2>
+                <p class="section-subtitle">শ্রেণিকক্ষ, হিফজ বিভাগ, আইটি ল্যাব ও উভয় ক্যাম্পাসের বাস্তব মুহূর্তসমূহ</p>
             </div>
 
             <div class="gallery-grid">
                 <div class="gallery-item item-large">
-                    <img src="571794338_122139627206920351_7041377939509008055_n.jpg" alt="ক্যাম্পাস ক্লাসরুম">
-                    <div class="gallery-overlay"><span>মাদ্রাসা ক্লাসরুম ও পরিবেশ</span></div>
+                    <img src="class room 1.jpg" alt="শীতাতপ নিয়ন্ত্রিত আধুনিক শ্রেণিকক্ষ" loading="lazy">
+                    <div class="gallery-overlay"><span>শীতাতপ নিয়ন্ত্রিত আধুনিক শ্রেণিকক্ষ ও পাঠদান</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="552734014_122133191834920351_6871953487134439189_n.jpg" alt="পাঠাগার">
-                    <div class="gallery-overlay"><span>লাইব্রেরি ও রিডিং রুম</span></div>
+                    <img src="class room 2.jpg" alt="শ্রেণিকক্ষে আন্তরিক পাঠদান" loading="lazy">
+                    <div class="gallery-overlay"><span>শ্রেণিকক্ষে নিবিড় ও আন্তরিক পাঠদান</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="576686722_122140594430920351_628079251267767714_n.jpg" alt="ইবাদত রুম">
-                    <div class="gallery-overlay"><span>ইবাদত ও আমল রুম</span></div>
+                    <img src="images/786819659_122182497866920351_6929427787565379522_n.jpg" alt="দৈনন্দিন অ্যাসেম্বলি ও সুশৃঙ্খল পরিবেশ" loading="lazy">
+                    <div class="gallery-overlay"><span>দৈনন্দিন অ্যাসেম্বলি ও নৈতিক শিষ্টাচার</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="645622048_122159858576920351_6320096898458706308_n.jpg" alt="কম্পিউটার ল্যাব">
-                    <div class="gallery-overlay"><span>কম্পিউটার ও আইটি ল্যাব</span></div>
+                    <img src="images/645622048_122159858576920351_6320096898458706308_n.jpg" alt="কম্পিউটার ও আইটি ল্যাব" loading="lazy">
+                    <div class="gallery-overlay"><span>কম্পিউটার ল্যাব ও স্কিল ডেভেলপমেন্ট</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="645251950_122159858528920351_6976080672346590253_n.jpg" alt="মেধা অন্বেষণ প্রোগ্রাম">
-                    <div class="gallery-overlay"><span>মেধা অন্বেষণ ও সাংস্কৃতিক অনুষ্ঠান</span></div>
+                    <img src="shabgram branch/772333321_122180723396920351_5218277210633773519_n.jpg" alt="সাবগ্রাম নতুন ক্যাম্পাস" loading="lazy">
+                    <div class="gallery-overlay"><span>সাবগ্রাম শাখা — নতুন ক্যাম্পাস ও কার্যক্রম</span></div>
                 </div>
                 <div class="gallery-item">
-                    <img src="WhatsApp Image 2026-07-26 at 11.25.29.jpeg" alt="প্র্যাকটিক্যাল ক্লাস">
-                    <div class="gallery-overlay"><span>স্কিল ডেভেলপমেন্ট ক্লাস</span></div>
+                    <img src="images/776061739_122181241838920351_2568631361944935372_n.jpg" alt="সহশিক্ষা ও মেধা মূল্যায়ন" loading="lazy">
+                    <div class="gallery-overlay"><span>সহশিক্ষা ও মেধা মূল্যায়ন কর্মসূচি</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/819076043_122186332232920351_4915957555811957083_n.jpg" alt="আন্তর্জাতিক হিফজুল কুরআন বিভাগ" loading="lazy">
+                    <div class="gallery-overlay"><span>আন্তর্জাতিক হিফজ ও তাজবীদ বিভাগ</span></div>
+                </div>
+                <div class="gallery-item item-large">
+                    <img src="images/795539225_122186332190920351_1761875587385490691_n.jpg" alt="খেলাধুলা, সুস্থ বিনোদন ও সাংস্কৃতিক উৎসব" loading="lazy">
+                    <div class="gallery-overlay"><span>খেলাধুলা, সুস্থ বিনোদন ও সাংস্কৃতিক উৎসব</span></div>
                 </div>
             </div>
         </div>
@@ -904,29 +1133,36 @@
                     <div class="info-item">
                         <i class="fa-solid fa-location-dot"></i>
                         <div>
-                            <h4>ঠিকানা</h4>
+                            <h4>প্রধান ক্যাম্পাস (জলেশ্বরীতলা)</h4>
                             <p>আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া-৫৮০০, বাংলাদেশ</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <div>
+                            <h4>নতুন শাখা (সাবগ্রাম)</h4>
+                            <p>সাবগ্রাম, বগুড়া — <a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" class="text-gold-underline">গুগল ম্যাপে লোকেশন দেখুন ও রিভিউ দিন <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
                         </div>
                     </div>
                     <div class="info-item">
                         <i class="fa-solid fa-phone"></i>
                         <div>
-                            <h4>মোবাইল ও হটলাইন</h4>
-                            <p>01713-976768 | +880 1300-996067</p>
+                            <h4>মোবাইল ও হটলাইন (ট্যাপ করে কল করুন)</h4>
+                            <p><a href="tel:01713976768">01713-976768</a> | <a href="tel:+8801300996067">+880 1300-996067</a></p>
                         </div>
                     </div>
                     <div class="info-item">
                         <i class="fa-solid fa-envelope"></i>
                         <div>
                             <h4>ইমেইল ঠিকানা</h4>
-                            <p>arrajiintmadrasah@gmail.com</p>
+                            <p><a href="mailto:arrajiintmadrasah@gmail.com">arrajiintmadrasah@gmail.com</a></p>
                         </div>
                     </div>
                     <div class="info-item">
-                        <i class="fa-solid fa-globe"></i>
+                        <i class="fa-solid fa-share-nodes"></i>
                         <div>
-                            <h4>ওয়েবসাইট ও ফেসবুক</h4>
-                            <p><a href="https://arrajiintmadrasah.com" target="_blank">arrajiintmadrasah.com</a> | <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank">Facebook Page</a></p>
+                            <h4>সোশ্যাল ও অনলাইন মাধ্যম</h4>
+                            <p><a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" class="footer-link-gold">facebook.com/arrajiinmadrasah</a> | <a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" class="footer-link-gold">গুগল ম্যাপস (সাবগ্রাম শাখা)</a></p>
                         </div>
                     </div>
 
@@ -997,8 +1233,15 @@
             </div>
             <form class="modal-form" onsubmit="handleAdmissionSubmit(event)">
                 <div class="form-group">
-                    <label>শিক্ষার্থীর নাম *</label>
-                    <input type="text" required placeholder="শিক্ষার্থীর পুরো নাম" class="form-input" id="studentName">
+                    <label>পছন্দের শাখা নির্বাচন করুন *</label>
+                    <select class="form-input" id="selectedBranch">
+                        <option value="জলেশ্বরীতলা প্রধান ক্যাম্পাস">জলেশ্বরীতলা প্রধান ক্যাম্পাস (আলতাফুন্নেসা মাঠ)</option>
+                        <option value="সাবগ্রাম শাখা">সাবগ্রাম নতুন শাখা</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>শিক্ষার্থীর পুরো নাম *</label>
+                    <input type="text" required placeholder="শিক্ষার্থীর নাম লিখুন" class="form-input" id="studentName">
                 </div>
                 <div class="form-group">
                     <label>অভিভাবকের মোবাইল নম্বর *</label>
@@ -1015,7 +1258,20 @@
                         <option value="প্লে ও প্রাক-প্রাথমিক বিভাগ">প্লে ও প্রাক-প্রাথমিক বিভাগ</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-glow btn-full"><i class="fa-solid fa-check"></i> জমা দিন</button>
+
+                <!-- বিশ্বাসযোগ্যতা ও পরবর্তী ধাপ সংক্রান্ত তথ্য (Trust & What Happens Next) -->
+                <div class="modal-trust-card">
+                    <div class="trust-row">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span><strong>গোপনীয়তার নিশ্চয়তা:</strong> আপনার ও শিক্ষার্থীর প্রদত্ত যাবতীয় তথ্য সম্পূর্ণ সুরক্ষিত রাখা হবে।</span>
+                    </div>
+                    <div class="trust-row">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span><strong>পরবর্তী ধাপ:</strong> ফরম জমা হওয়ার পর আগামী ২৪ ঘণ্টার মধ্যে আমাদের ভর্তি সেল থেকে কল করে সাক্ষাৎ ও মৌখিক পরীক্ষার সময় জানিয়ে দেওয়া হবে।</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-glow btn-full"><i class="fa-solid fa-check"></i> রেজিস্ট্রেশন সম্পন্ন করুন</button>
             </form>
         </div>
     </div>
@@ -1034,44 +1290,89 @@
         </div>
     </div>
 
-    <!-- ১৬. ফুটার সেকশন (Footer with Mandatory Credit) -->
+    <!-- ১৬. ফুটার সেকশন (Luxury Islamic Royal Emerald & Gold Footer with Credit) -->
     <footer class="main-footer">
+        <!-- টপ গোল্ডেন এক্সেন্ট লাইন -->
+        <div class="footer-top-accent"></div>
+
         <div class="container footer-content">
+            <!-- ব্র্যান্ড পরিচিতি ও সামাজিক যোগাযোগ -->
             <div class="footer-brand">
-                <h3>আর রাজী ইন্টারন্যাশনাল মাদ্রাসা</h3>
-                <p>আধুনিক শিক্ষা ও নৈতিকতার সমন্বয়। ইসলামী শিক্ষা, আধুনিক সিলেবাস, ইংরেজি ও স্কিল ডেভেলপমেন্টে আমাদের বিশেষ গুরুত্ব। আমরা গড়ে তুলি বিশ্বাস, দক্ষতা ও জ্ঞানে সমৃদ্ধ আগামী প্রজন্ম।</p>
+                <div class="brand-badge">
+                    <i class="fa-solid fa-star-and-crescent"></i>
+                    <span>المَدْرَسَةُ الرَّاجِيّة الدُّوَلِيَّة</span>
+                </div>
+                <h3>আর রাজী <span>ইন্টারন্যাশনাল মাদ্রাসা</span></h3>
+                <p>আধুনিক শিক্ষা ও নৈতিকতার অপূর্ব মেলবন্ধন। দ্বীনি শিক্ষা, মানসম্মত সাধারণ সিলেবাস, ইংরেজি ও স্কিল ডেভেলপমেন্টের মাধ্যমে আমরা গড়ে তুলি বিশ্বাস ও জ্ঞানে আলোকিত ভবিষ্যৎ প্রজন্ম।</p>
+                
+                <!-- ফুটার সোশ্যাল লিংক বাটনসমূহ -->
+                <div class="footer-social-links">
+                    <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer" title="ফেসবুক পেজ"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" rel="noopener noreferrer" title="সাবগ্রাম শাখা গুগল রিভিউ"><i class="fa-solid fa-map-location-dot"></i></a>
+                    <a href="https://wa.me/8801713976768" target="_blank" rel="noopener noreferrer" title="হোয়াটসঅ্যাপ"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
             </div>
 
+            <!-- গুরুত্বপূর্ণ নেভিগেশন লিংক -->
             <div class="footer-links">
                 <h4>গুরুত্বপূর্ণ লিংক</h4>
                 <ul>
-                    <li><a href="#home">হোম</a></li>
-                    <li><a href="#about">আমাদের সম্পর্কে</a></li>
-                    <li><a href="#admission-notice">ভর্তি তথ্য</a></li>
-                    <li><a href="#features">বৈশিষ্ট্যসমূহ</a></li>
-                    <li><a href="#courses">বিভাগসমূহ</a></li>
-                    <li><a href="#teachers">শিক্ষকমণ্ডলী</a></li>
-                    <li><a href="#contact">যোগাযোগ</a></li>
+                    <li><a href="#home"><i class="fa-solid fa-angle-right"></i> হোম</a></li>
+                    <li><a href="#about"><i class="fa-solid fa-angle-right"></i> আমাদের সম্পর্কে</a></li>
+                    <li><a href="#admission-notice"><i class="fa-solid fa-angle-right"></i> ভর্তি তথ্য</a></li>
+                    <li><a href="#features"><i class="fa-solid fa-angle-right"></i> বিশেষ বৈশিষ্ট্য</a></li>
+                    <li><a href="#courses"><i class="fa-solid fa-angle-right"></i> শিক্ষাক্রম ও বিভাগ</a></li>
+                    <li><a href="#teachers"><i class="fa-solid fa-angle-right"></i> শিক্ষকমণ্ডলী</a></li>
+                    <li><a href="#gallery"><i class="fa-solid fa-angle-right"></i> ক্যাম্পাস গ্যালারি</a></li>
+                    <li><a href="#contact"><i class="fa-solid fa-angle-right"></i> যোগাযোগ ও অবস্থান</a></li>
                 </ul>
             </div>
 
+            <!-- যোগাযোগের তথ্য ও শাখা -->
             <div class="footer-contact">
-                <h4>যোগাযোগের ঠিকানা</h4>
-                <p><i class="fa-solid fa-location-dot"></i> আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া-৫৮০০</p>
-                <p><i class="fa-solid fa-phone"></i> 01713-976768, +880 1300-996067</p>
-                <p><i class="fa-solid fa-envelope"></i> arrajiintmadrasah@gmail.com</p>
-                <p><i class="fa-solid fa-globe"></i> <a href="https://arrajiintmadrasah.com" target="_blank" rel="noopener noreferrer" class="footer-link-gold">arrajiintmadrasah.com</a></p>
-                <p><i class="fa-brands fa-facebook"></i> <a href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer" class="footer-link-gold">facebook.com/arrajiinmadrasah</a></p>
+                <h4>যোগাযোগ ও শাখাসমূহ</h4>
+                <div class="footer-contact-list">
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+                        <div class="footer-contact-detail">
+                            <strong>প্রধান ক্যাম্পাস:</strong>
+                            <p>আলতাফুন্নেসা খেলার মাঠ, জলেশ্বরীতলা, বগুড়া-৫৮০০</p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon"><i class="fa-solid fa-map-pin"></i></span>
+                        <div class="footer-contact-detail">
+                            <strong>নতুন শাখা (সাবগ্রাম):</strong>
+                            <p>সাবগ্রাম, বগুড়া (<a href="https://maps.app.goo.gl/HnVYqhNmSFFqjjhe8" target="_blank" rel="noopener noreferrer" class="footer-link-gold">গুগল ম্যাপ ও রিভিউ <i class="fa-solid fa-arrow-up-right-from-square"></i></a>)</p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon"><i class="fa-solid fa-phone"></i></span>
+                        <div class="footer-contact-detail">
+                            <strong>হটলাইন ও ভর্তি তথ্য:</strong>
+                            <p><a href="tel:01713976768" class="footer-link-gold">01713-976768</a>, <a href="tel:+8801300996067" class="footer-link-gold">+880 1300-996067</a></p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <div class="footer-contact-detail">
+                            <strong>ইমেইল:</strong>
+                            <p><a href="mailto:arrajiintmadrasah@gmail.com" class="footer-link-gold">arrajiintmadrasah@gmail.com</a></p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
+        <!-- কপিরাইট এবং ডিজাইনার ক্রেডিট -->
         <div class="footer-bottom">
             <div class="container footer-bottom-flex">
                 <p>&copy; ২০২৬ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা। সর্বস্বত্ব সংরক্ষিত।</p>
                 <!-- ইউজার রুলস অনুযায়ী ডিজাইনার ক্রেডিট লিংক -->
-                <p class="designer-credit">
-                    Design & Developed by: <a href="https://shamim.website" target="_blank" rel="noopener noreferrer">Shamim Ahmed Nahid</a>
-                </p>
+                <div class="designer-credit">
+                    <span>ডিজাইন ও উন্নয়ন:</span>
+                    <a href="https://shamim.website" target="_blank" rel="noopener noreferrer">Shamim Ahmed Nahid</a>
+                </div>
             </div>
         </div>
     </footer>

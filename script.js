@@ -4,36 +4,51 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ১. মোবাইল নেভিগেশন মেনু টগল ও ক্লিক বন্ধ লজিক (Responsive Mobile Menu)
+    // ১. মোবাইল নেভিগেশন মেনু ড্রয়ার ও ব্যাকড্রপ ওভারলে লজিক (Responsive Mobile Drawer & Overlay)
     const hamburgerMenu = document.getElementById('hamburgerMenu');
     const navLinks = document.getElementById('navLinks');
+    const navOverlay = document.getElementById('navOverlay');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+    // ড্রয়ার খোলার ও বন্ধ করার কমন ফাংশন
+    const toggleMenu = (shouldOpen) => {
+        const isOpen = typeof shouldOpen === 'boolean' ? shouldOpen : !navLinks.classList.contains('active');
+        navLinks.classList.toggle('active', isOpen);
+        hamburgerMenu.classList.toggle('active', isOpen);
+        hamburgerMenu.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (navOverlay) {
+            navOverlay.classList.toggle('active', isOpen);
+        }
+        // ড্রয়ার চলাকালীন ব্যাকগ্রাউন্ড বডি স্ক্রোল লক/আনলক
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
 
     if (hamburgerMenu && navLinks) {
-        hamburgerMenu.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            const icon = hamburgerMenu.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            }
-        });
+        hamburgerMenu.addEventListener('click', () => toggleMenu());
 
-        // মোবাইলে মেনুর আইটেমে ক্লিক করলে মেনু নিজে থেকেই বন্ধ হবে
-        const navItems = navLinks.querySelectorAll('.nav-item');
+        if (drawerCloseBtn) {
+            drawerCloseBtn.addEventListener('click', () => toggleMenu(false));
+        }
+
+        if (navOverlay) {
+            navOverlay.addEventListener('click', () => toggleMenu(false));
+        }
+
+        // ড্রয়ারের যেকোনো লিংকে বা ভর্তি বাটনে ক্লিক করলে নিজে থেকেই বন্ধ হবে
+        const navItems = navLinks.querySelectorAll('.nav-item, .drawer-reg-btn');
         navItems.forEach(item => {
             item.addEventListener('click', () => {
                 if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                    const icon = hamburgerMenu.querySelector('i');
-                    if (icon) {
-                        icon.classList.remove('fa-xmark');
-                        icon.classList.add('fa-bars');
-                    }
+                    toggleMenu(false);
                 }
             });
+        });
+
+        // Esc কি চাপলে ড্রয়ার বন্ধ হবে
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                toggleMenu(false);
+            }
         });
     }
 
@@ -184,14 +199,19 @@ window.addEventListener('click', (e) => {
 // ৭. ফরম সাবমিট নোটিফিকেশন হ্যান্ডলার
 function handleFormSubmit(event) {
     event.preventDefault();
-    alert('ধন্যবাদ! আপনার বার্তাটি সফলভাবে জমাদান সম্পন্ন হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।');
+    alert('ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে। আমাদের প্রতিনিধি দ্রুত আপনার সাথে যোগাযোগ করবেন।');
     event.target.reset();
 }
 
 function handleAdmissionSubmit(event) {
     event.preventDefault();
+    // শিক্ষার্থীর নাম এবং নির্বাচিত শাখা সংগ্রহ করা
     const studentName = document.getElementById('studentName')?.value || 'শিক্ষার্থী';
-    alert(`মাশাআল্লাহ! ${studentName}-এর ভর্তি আবেদন সফলভাবে জমা হয়েছে। আমাদের প্রতিনিধি শীঘ্রই যোগাযোগ করবেন।`);
+    const branchName = document.getElementById('selectedBranch')?.value || 'নির্বাচিত শাখা';
+    
+    // সফল রেজিস্ট্রেশন নিশ্চিতকরণ ও পরবর্তী ধাপের স্পষ্ট বার্তা
+    alert(`আলহামদুলিল্লাহ! ${studentName}-এর অনলাইন রেজিস্ট্রেশন (${branchName})-এ সফলভাবে জমা হয়েছে।\n\n📌 পরবর্তী ধাপ: আগামী ২৪ ঘণ্টার মধ্যে আমাদের ভর্তি সেল থেকে আপনার অভিভাবক নম্বরে কল করে ভর্তি পরীক্ষা ও সাক্ষাৎকারের সময় জানিয়ে দেওয়া হবে।`);
+    
     closeAdmissionModal();
     event.target.reset();
 }
