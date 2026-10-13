@@ -23,7 +23,8 @@ const MIME_TYPES = {
     '.mp4': 'video/mp4',
     '.woff': 'font/woff',
     '.woff2': 'font/woff2',
-    '.ttf': 'font/ttf'
+    '.ttf': 'font/ttf',
+    '.apk': 'application/vnd.android.package-archive'
 };
 
 // লোকাল এইচটিটিপি সার্ভার তৈরি করা
