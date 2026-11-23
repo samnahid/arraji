@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shamim Magnetic Badge - Active Rainbow UI</title>
+
+  <!-- Tailwind CSS for reset and full screen centering -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Beautiful bilingual Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Inter:wght@400;600;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Register custom property to animate gradients smoothly via CSS GPU-acceleration */
+    @property --gradient-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --speed: 4s;
+      --scale: 1;
+      --rx: 0deg;
+      --ry: 0deg;
+    }
+
+    body {
+      background-color: #030305;
+      color: #ffffff;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    /* Container for isolating physics transforms safely */
+    .badge-physics-container {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Core Auto-Color Changing Badge */
+    .shamim-chroma-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 24px 14px 16px;
+      background: rgba(8, 8, 12, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 100px;
+      text-decoration: none !important;
+      user-select: none;
+      cursor: pointer;
+      z-index: 10;
+      transform-style: preserve-3d;
+
+      /* Subtle dark border base */
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Rainbow Glowing Aura under the badge */
+    .shamim-chroma-badge::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 100px;
+      padding: 2px;
+      background: conic-gradient(from var(--gradient-angle),
+          #ff0055, #ffdd00, #00ff66, #00ffff, #ff00ff, #ff0055);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+
+      /* Run the seamless infinite auto-color shift */
+      animation: spin-gradient var(--speed) linear infinite;
+    }
+
+    /* Blurred duplicate background to cast a stunning active colorful glow */
+    .badge-shadow-glow {
+      position: absolute;
+      inset: -5px;
+      border-radius: 100px;
+      background: conic-gradient(from var(--gradient-angle),
+          #ff0055, #ffdd00, #00ff66, #00ffff, #ff00ff, #ff0055);
+      filter: blur(22px);
+      opacity: 0.65;
+      z-index: 1;
+      pointer-events: none;
+      transform: translateZ(-10px);
+      animation: spin-gradient var(--speed) linear infinite;
+    }
+
+    /* Gradient shift keyframe using GPU boundary hook */
+    @keyframes spin-gradient {
+      0% {
+        --gradient-angle: 0deg;
+      }
+
+      100% {
+        --gradient-angle: 360deg;
+      }
+    }
+
+    /* Liquid gradient text effect */
+    .chroma-text {
+      background: linear-gradient(90deg,
+          #ffffff,
+          #f3f4f6,
+          #00ffc4,
+          #ff3e9e,
+          #ffffff);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: flow-text 6s ease infinite;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @keyframes flow-text {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Live active indicator dot cycling color synchronously */
+    .active-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00ffc4;
+      box-shadow: 0 0 15px #00ffc4;
+      animation: pulse-glow 2s infinite;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    @keyframes pulse-glow {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(0, 255, 196, 0.8);
+      }
+
+      100% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+    }
+
+    /* Holographic glowing text segment for the action phrase */
+    .cta-glow-text {
+      color: #00ffc4;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(0, 255, 196, 0.3);
+      transition: color 0.4s;
+    }
+
+    /* Holographic 3D Avatar sphere */
+    .chroma-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    /* Dynamic arrow reaction */
+    .chroma-arrow {
+      color: #00ffc4;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .shamim-chroma-badge:hover .chroma-arrow {
+      transform: translate(4px, -4px) scale(1.2);
+      color: #ff3e9e;
+    }
+
+  </style>
+</head>
+
+<body class="w-screen h-screen flex items-center justify-center overflow-hidden">
+
+  <!-- ৩ডি টিল্ট এবং মাউস ইন্টারঅ্যাকশন হ্যান্ডেল করার জন্য মূল কন্টেইনার -->
+  <div id="physics-anchor" class="badge-physics-container">
+
+    <!-- ব্যাজের পেছনে সুন্দর রঙিন গ্লো দেওয়ার লেয়ার -->
+    <div id="aura-glow" class="badge-shadow-glow"></div>
+
+    <!-- ইন্টারেক্টিভ ক্রেম ব্যাজ যা Shamim Ahmed Nahid-এর ওয়েবসাইটে রিডাইরেক্ট করে -->
+    <a href="https://shamim.website/"
+      target="_blank" rel="noopener noreferrer" id="shamim-badge" class="shamim-chroma-badge">
+
+      <!-- লাইভ একটিভ ইন্ডিকেটর ডট -->
+      <span class="active-dot" id="live-dot"></span>
+
+      <!-- নিয়ন রিমড স্টাইলিশ অবতার -->
+      <span class="chroma-avatar" id="avatar-layer"><img src="data:image/webp;base64,UklGRhIDAABXRUJQVlA4IAYDAACQDwCdASpAAEAAPm0mkEWkIaGY/HZIQAbEoAwcQhEZRvDnwAj+XqzRn/k8+nkQP9KM04mClhzSMm4x9w+2UUEunYwlOUUCoAqv5zJNSr4/yEJKD6KKp6xgyKVmct4UxZLugF7erSIoejNjes24EXJGMFU0tPV4gjAbuuuVVR9cFNpgBh0AAM3A+nv1+ZSTnqv4r8RugIF8jdmGecbqalTxh+DvN7z4bk6IWpr8Qw3jav4E5OUqfQmk+ZnTI3GNELjZV4usWdhyM2dDhiylwsOxdL+0/eqzpETRlisg/p5luFBFH7XBCZu8rWoj371h9uuTPd8XzxgYa11xUr8VODBbit0xFuvNslGP2JBKHMBT9C/IyRLi7Y/100zOYEVgYXA2/Wc7Yq4mPbLAF8Zwl/Oe9ZQvTATZb2z5p7ZG8E1PZ/X3dKm3sBNv3mtoEInT1zlxsvBozg1mjgCUZagZw+HSjb4JH1IgdTp0NvD/MzEW7JX9znfZybgrvdl+bhqyOReDX6M7rkVP32GQok2KYxRZJUvug2Yk72Fu9gYRuyccISLMHa+ZvaCb0g9tyd28y23slQ3vAXto2PufCikqF2Y+Lmpvx3LqMlTFo4voqmlGqhlel4shvevAHOlNeyXFaikyJfs1/B8kqdF/ovjeFfKk6JgoYMspjsgizFs5niO9bi7GhMnAabDrMOggJaZhRSrkN7LTs0u+VsGOjry+dd1+0w2YAI7RIioIUditgr3tfP9jFTkU8adi5AZ7TQ5ulrI/oq1KhVArxxB/l83pHpfrU5VkVI/u/GyRKlPN7ryyaW5rDUCjQrHCs4u6jIizNsmUThLPSgo5GU0Vze/i2zydEg3K5Ri+fwv0y/+ea5UDYMdFl+UX47h3VKaeSYIoorvnDFE7j5cR+lsZty5AHvpxJPbSzIHFOYyA+hpbg0j0N1/ecR9a6ypfE0Qx2GcU745At6Tzg3r2ZZgHu1SMf2CUY7fV+OZSF+nhA0un1ZcPA+eq9wGZWPwJZPz8xWuwTM2F3T0E4AA=" alt="S" style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;"></span>
+
+      <!-- রঙিন এনিমেটেড টেক্সট লেয়ার (ক্রেডিট ও কল-টু-অ্যাকশন সহ) -->
+      <span class="chroma-text" id="text-layer">
+        <span>Crafted by <strong>Shamim Ahmed Nahid</strong></span>
+        <span class="cta-glow-text" id="cta-element">→ এইরকম সাইট লাগবে?</span>
+      </span>
+
+      <!-- হোভার ইফেক্ট সহ ডাইনামিক তীর চিহ্ন -->
+      <span class="chroma-arrow" id="arrow-layer">↗</span>
+
+    </a>
+  </div>
+
+  <script>
+    // মাউস/টাচ পজিশন ট্র্যাকিং অবজেক্ট
+    let mouse = { x: -1000, y: -1000 };
+    let currentX = 0, currentY = 0;
+    let targetX = 0, targetY = 0;
+
+    // মাউস মুভমেন্ট ইভেন্ট লিসেনার
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    // টাচ স্ক্রিন ডিভাইসের জন্য টাচ মুভমেন্ট সাপোর্ট
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    // টাচ রিলিজ হলে পজিশন রিসেট করা
+    window.addEventListener('touchend', () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    });
+
+    // প্রয়োজনীয় ডম (DOM) এলিমেন্টগুলো সিলেক্ট করা
+    const badgePhysicsAnchor = document.getElementById('physics-anchor');
+    const innerDot = document.getElementById('live-dot');
+    const innerAvatar = document.getElementById('avatar-layer');
+    const innerText = document.getElementById('text-layer');
+    const innerArrow = document.getElementById('arrow-layer');
+    const innerCta = document.getElementById('cta-element');
+
+    // ব্যাজের সেন্ট্রাল পজিশন ট্র্যাক করার ভেরিয়েবল
+    let badgePos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    // ব্যাজের বর্তমান পজিশন কোঅর্ডিনেট আপডেট করার ফাংশন
+    function updateBadgePositionVector() {
+      const rect = badgePhysicsAnchor.getBoundingClientRect();
+      badgePos.x = rect.left + rect.width / 2;
+      badgePos.y = rect.top + rect.height / 2;
+    }
+
+    // প্রতি ফ্রেমের এনিমেশন টিক লুপ
+    function tick() {
+      updateBadgePositionVector();
+
+      // মাউস থেকে ব্যাজের দূরত্বের হিসাব
+      const dx = mouse.x - badgePos.x;
+      const dy = mouse.y - badgePos.y;
+      const distance = Math.hypot(dx, dy);
+
+      const activeRadius = 220; // ম্যাগনেটিক ফিল্ডের সক্রিয় ব্যাসার্ধ (পিক্সেল)
+      let targetColorSpeed = 4.0; // ডিফল্ট কালার রোটেশন স্পিড (সেকেন্ডে)
+
+      if (distance < activeRadius) {
+        // মাউস কাছে আসলে ফোর্স হিসাব করা
+        const force = (activeRadius - distance) / activeRadius;
+
+        // সর্বোচ্চ স্থানচ্যুতি সীমা (displacement limit)
+        const maxDisplacement = 45;
+        targetX = dx * force * (maxDisplacement / 100);
+        targetY = dy * force * (maxDisplacement / 100);
+
+        // মাউস যত কাছে আসবে, কালার চেঞ্জিং স্পিড তত দ্রুত হবে
+        targetColorSpeed = 4.0 - (3.65 * force);
+
+        // মাউস সক্রিয় থাকা অবস্থায় লাইভ ইন্ডিকেটরের রঙ অনবরত পরিবর্তন করা
+        innerDot.style.background = `hsl(${(Date.now() / 15) % 360}, 100%, 65%)`;
+        innerDot.style.boxShadow = `0 0 25px hsl(${(Date.now() / 15) % 360}, 100%, 65%)`;
+        innerCta.style.color = `hsl(${(Date.now() / 8) % 360}, 100%, 70%)`;
+      } else {
+        // মাউস দূরে থাকলে ব্যাজকে তার আদি অবস্থানে ফিরিয়ে আনা
+        targetX = 0;
+        targetY = 0;
+
+        // স্বাভাবিক শান্ত অবস্থায় কালার ফিরিয়ে আনা
+        innerDot.style.background = '#00ffc4';
+        innerDot.style.boxShadow = '0 0 15px #00ffc4';
+        innerCta.style.color = '#00ffc4';
+      }
+
+      // স্প্রিং ফিজিক্সের জন্য লিনিয়ার ইন্টারপোলেশন (Lerp) ব্যবহার করা
+      currentX += (targetX - currentX) * 0.15;
+      currentY += (targetY - currentY) * 0.15;
+
+      // ৩ডি রোটেশন এবং ট্রান্সফর্ম হিসাব করা
+      const rotationYLimit = currentX * 0.35;
+      const rotationXLimit = currentY * -0.35;
+
+      // ব্যাজ কন্টেইনারে ৩ডি ট্রান্সফর্ম প্রয়োগ
+      badgePhysicsAnchor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotateY(${rotationYLimit}deg) rotateX(${rotationXLimit}deg)`;
+
+      // ব্যাজের ভেতরের বিভিন্ন লেয়ারের প্যারালাক্স (Parallax) ইফেক্ট তৈরি করা
+      innerDot.style.transform = `translate3d(${currentX * -0.15}px, ${currentY * -0.15}px, 5px)`;
+      innerAvatar.style.transform = `translate3d(${currentX * 0.22}px, ${currentY * 0.22}px, 15px)`;
+      innerText.style.transform = `translate3d(${currentX * 0.06}px, ${currentY * 0.06}px, 10px)`;
+      innerArrow.style.transform = `translate3d(${currentX * 0.35}px, ${currentY * 0.35}px, 20px)`;
+
+      // CSS ভেরিয়েবলে ডাইনামিক স্পিড সেট করা
+      document.documentElement.style.setProperty('--speed', `${targetColorSpeed}s`);
+
+      // পরবর্তী ফ্রেমের জন্য লুপ চালানো
+      requestAnimationFrame(tick);
+    }
+
+    // উইন্ডো লোড হওয়ার পর এনিমেশন শুরু করা
+    window.onload = function () {
+      requestAnimationFrame(tick);
+    };
+  </script>
+</body>
+
+</html>

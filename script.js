@@ -133,6 +133,129 @@ document.addEventListener('DOMContentLoaded', () => {
     if (statsWrapper) {
         counterObserver.observe(statsWrapper);
     }
+
+    // ৫. পেমেন্ট সতর্কীকরণ ব্যানারের উচ্চতা অনুযায়ী স্টিকি হেডার অফসেট সিঙ্ক (Dynamic Sticky Header Offset)
+    const paymentBanner = document.getElementById('paymentIncompleteBanner');
+    const syncPaymentBannerHeight = () => {
+        if (paymentBanner) {
+            const height = paymentBanner.offsetHeight;
+            document.documentElement.style.setProperty('--payment-banner-height', `${height}px`);
+        }
+    };
+    syncPaymentBannerHeight();
+    window.addEventListener('resize', syncPaymentBannerHeight);
+    if (paymentBanner && typeof ResizeObserver !== 'undefined') {
+        const bannerObserver = new ResizeObserver(syncPaymentBannerHeight);
+        bannerObserver.observe(paymentBanner);
+    }
+
+    // ৬. শামীম ম্যাগনেটিক রেইনবো ক্রেডিট ব্যাজ ৩ডি ফিজিক্স ও প্যারালাক্স (Shamim Magnetic Badge Physics)
+    const badgePhysicsAnchor = document.getElementById('physics-anchor');
+    const innerDot = document.getElementById('live-dot');
+    const innerAvatar = document.getElementById('avatar-layer');
+    const innerText = document.getElementById('text-layer');
+    const innerArrow = document.getElementById('arrow-layer');
+    const innerCta = document.getElementById('cta-element');
+
+    if (badgePhysicsAnchor && innerDot && innerAvatar && innerText && innerArrow && innerCta) {
+        let mouse = { x: -1000, y: -1000 };
+        let currentX = 0;
+        let currentY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        // মাউস মুভমেন্ট ইভেন্ট লিসেনার
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        // মাউস উইন্ডোর বাইরে গেলে রিসেট করা
+        document.addEventListener('mouseleave', () => {
+            mouse.x = -1000;
+            mouse.y = -1000;
+        });
+
+        // টাচ স্ক্রিন ডিভাইসের জন্য টাচ মুভমেন্ট সাপোর্ট
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        // টাচ রিলিজ হলে পজিশন রিসেট করা
+        window.addEventListener('touchend', () => {
+            mouse.x = -1000;
+            mouse.y = -1000;
+        });
+
+        const activeRadius = 220; // ম্যাগনেটিক ফিল্ডের সক্রিয় ব্যাসার্ধ (পিক্সেল)
+
+        const tickMagneticBadge = () => {
+            const rect = badgePhysicsAnchor.getBoundingClientRect();
+            const badgeCenterX = rect.left + rect.width / 2;
+            const badgeCenterY = rect.top + rect.height / 2;
+
+            // মাউস থেকে ব্যাজের দূরত্বের হিসাব
+            const dx = mouse.x - badgeCenterX;
+            const dy = mouse.y - badgeCenterY;
+            const distance = Math.hypot(dx, dy);
+
+            let targetColorSpeed = 4.0; // ডিফল্ট কালার রোটেশন স্পিড (সেকেন্ডে)
+
+            if (distance < activeRadius) {
+                // মাউস কাছে আসলে ফোর্স হিসাব করা
+                const force = (activeRadius - distance) / activeRadius;
+                const maxDisplacement = 45;
+                targetX = dx * force * (maxDisplacement / 100);
+                targetY = dy * force * (maxDisplacement / 100);
+
+                // মাউস যত কাছে আসবে, কালার চেঞ্জিং স্পিড তত দ্রুত হবে
+                targetColorSpeed = 4.0 - (3.65 * force);
+
+                // মাউস সক্রিয় থাকা অবস্থায় লাইভ ইন্ডিকেটরের রঙ অনবরত পরিবর্তন করা
+                const dotHue = (Date.now() / 15) % 360;
+                const ctaHue = (Date.now() / 8) % 360;
+                innerDot.style.background = `hsl(${dotHue}, 100%, 65%)`;
+                innerDot.style.boxShadow = `0 0 25px hsl(${dotHue}, 100%, 65%)`;
+                innerCta.style.color = `hsl(${ctaHue}, 100%, 70%)`;
+            } else {
+                // মাউস দূরে থাকলে ব্যাজকে তার আদি অবস্থানে ফিরিয়ে আনা
+                targetX = 0;
+                targetY = 0;
+
+                // স্বাভাবিক শান্ত অবস্থায় কালার ফিরিয়ে আনা
+                innerDot.style.background = '#00ffc4';
+                innerDot.style.boxShadow = '0 0 15px #00ffc4';
+                innerCta.style.color = '#00ffc4';
+            }
+
+            // স্প্রিং ফিজিক্সের জন্য লিনিয়ার ইন্টারপোলেশন (Lerp)
+            currentX += (targetX - currentX) * 0.15;
+            currentY += (targetY - currentY) * 0.15;
+
+            // ৩ডি রোটেশন এবং ট্রান্সফর্ম হিসাব করা
+            const rotationYLimit = currentX * 0.35;
+            const rotationXLimit = currentY * -0.35;
+
+            // ব্যাজ কন্টেইনারে ৩ডি ট্রান্সফর্ম প্রয়োগ
+            badgePhysicsAnchor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotateY(${rotationYLimit}deg) rotateX(${rotationXLimit}deg)`;
+
+            // ব্যাজের ভেতরের বিভিন্ন লেয়ারের প্যারালাক্স (Parallax) ইফেক্ট
+            innerDot.style.transform = `translate3d(${currentX * -0.15}px, ${currentY * -0.15}px, 5px)`;
+            innerAvatar.style.transform = `translate3d(${currentX * 0.22}px, ${currentY * 0.22}px, 15px)`;
+            innerText.style.transform = `translate3d(${currentX * 0.06}px, ${currentY * 0.06}px, 10px)`;
+            innerArrow.style.transform = `translate3d(${currentX * 0.35}px, ${currentY * 0.35}px, 20px)`;
+
+            // CSS ভেরিয়েবলে ডাইনামিক স্পিড সেট করা
+            document.documentElement.style.setProperty('--shamim-speed', `${targetColorSpeed}s`);
+
+            requestAnimationFrame(tickMagneticBadge);
+        };
+
+        requestAnimationFrame(tickMagneticBadge);
+    }
 });
 
 // ৫. অনলাইন ভর্তি মডাল হ্যান্ডলার (Admission Modal Functions)

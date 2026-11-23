@@ -31,6 +31,30 @@
 </head>
 <body>
 
+    <!-- ০. পেমেন্ট অসম্পূর্ণ সতর্কীকরণ ব্যানার (Highlighted Payment Incomplete Banner) -->
+    <div class="payment-incomplete-banner" id="paymentIncompleteBanner" role="alert" aria-live="polite">
+        <div class="payment-banner-stripe" aria-hidden="true"></div>
+        <div class="container payment-banner-inner">
+            <div class="payment-banner-left">
+                <span class="payment-status-pill">
+                    <span class="payment-pulse-dot" aria-hidden="true"></span>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>PAYMENT INCOMPLETE</span>
+                </span>
+                <p class="payment-banner-text">
+                    <strong>পেমেন্ট অসম্পূর্ণ রয়েছে:</strong> এই ওয়েবসাইটের ডেভেলপমেন্ট পেমেন্ট এখনো সম্পন্ন করা হয়নি। পূর্ণাঙ্গ সার্ভিস ও নিরবচ্ছিন্ন এক্সেস সচল রাখতে অনুগ্রহ করে দ্রুত বকেয়া পেমেন্ট পরিশোধ করুন।
+                </p>
+            </div>
+            <div class="payment-banner-actions">
+                <a href="https://shamim.website/" target="_blank" rel="noopener noreferrer" class="payment-banner-cta">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>পেমেন্ট সম্পন্ন করুন</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- ১. টপ নোটিফিকেশন বার (জরুরি যোগাযোগের হটলাইন, সোশ্যাল ও ওয়েবলিংক) -->
     <div class="top-bar">
         <div class="container top-bar-content">
@@ -1203,13 +1227,42 @@
             </div>
         </div>
 
-        <!-- কপিরাইট এবং ডিজাইনার ক্রেডিট -->
+        <!-- কপিরাইট এবং ডিজাইনার ক্রেডিট (Shamim Magnetic Badge সহ) -->
         <div class="footer-bottom">
+            <!-- ৩ডি ম্যাগনেটিক রেইনবো ডেভেলপার ক্রেডিট ব্যাজ স্টেজ -->
+            <div class="container shamim-credit-stage">
+                <!-- ৩ডি টিল্ট এবং মাউস ইন্টারঅ্যাকশন হ্যান্ডেল করার জন্য মূল কন্টেইনার -->
+                <div id="physics-anchor" class="badge-physics-container">
+                    <!-- ব্যাজের পেছনে সুন্দর রঙিন গ্লো দেওয়ার লেয়ার -->
+                    <div id="aura-glow" class="badge-shadow-glow" aria-hidden="true"></div>
+
+                    <!-- ইন্টারেক্টিভ ক্রোমা ব্যাজ যা Shamim Ahmed Nahid-এর ওয়েবসাইটে রিডাইরেক্ট করে -->
+                    <a href="https://shamim.website/" target="_blank" rel="noopener noreferrer" id="shamim-badge" class="shamim-chroma-badge">
+                        <!-- লাইভ একটিভ ইন্ডিকেটর ডট -->
+                        <span class="active-dot" id="live-dot" aria-hidden="true"></span>
+
+                        <!-- নিয়ন রিমড স্টাইলিশ অবতার -->
+                        <span class="chroma-avatar" id="avatar-layer">
+                            <img src="data:image/webp;base64,UklGRhIDAABXRUJQVlA4IAYDAACQDwCdASpAAEAAPm0mkEWkIaGY/HZIQAbEoAwcQhEZRvDnwAj+XqzRn/k8+nkQP9KM04mClhzSMm4x9w+2UUEunYwlOUUCoAqv5zJNSr4/yEJKD6KKp6xgyKVmct4UxZLugF7erSIoejNjes24EXJGMFU0tPV4gjAbuuuVVR9cFNpgBh0AAM3A+nv1+ZSTnqv4r8RugIF8jdmGecbqalTxh+DvN7z4bk6IWpr8Qw3jav4E5OUqfQmk+ZnTI3GNELjZV4usWdhyM2dDhiylwsOxdL+0/eqzpETRlisg/p5luFBFH7XBCZu8rWoj371h9uuTPd8XzxgYa11xUr8VODBbit0xFuvNslGP2JBKHMBT9C/IyRLi7Y/100zOYEVgYXA2/Wc7Yq4mPbLAF8Zwl/Oe9ZQvTATZb2z5p7ZG8E1PZ/X3dKm3sBNv3mtoEInT1zlxsvBozg1mjgCUZagZw+HSjb4JH1IgdTp0NvD/MzEW7JX9znfZybgrvdl+bhqyOReDX6M7rkVP32GQok2KYxRZJUvug2Yk72Fu9gYRuyccISLMHa+ZvaCb0g9tyd28y23slQ3vAXto2PufCikqF2Y+Lmpvx3LqMlTFo4voqmlGqhlel4shvevAHOlNeyXFaikyJfs1/B8kqdF/ovjeFfKk6JgoYMspjsgizFs5niO9bi7GhMnAabDrMOggJaZhRSrkN7LTs0u+VsGOjry+dd1+0w2YAI7RIioIUditgr3tfP9jFTkU8adi5AZ7TQ5ulrI/oq1KhVArxxB/l83pHpfrU5VkVI/u/GyRKlPN7ryyaW5rDUCjQrHCs4u6jIizNsmUThLPSgo5GU0Vze/i2zydEg3K5Ri+fwv0y/+ea5UDYMdFl+UX47h3VKaeSYIoorvnDFE7j5cR+lsZty5AHvpxJPbSzIHFOYyA+hpbg0j0N1/ecR9a6ypfE0Qx2GcU745At6Tzg3r2ZZgHu1SMf2CUY7fV+OZSF+nhA0un1ZcPA+eq9wGZWPwJZPz8xWuwTM2F3T0E4AA=" alt="Shamim Ahmed Nahid" width="32" height="32">
+                        </span>
+
+                        <!-- রঙিন এনিমেটেড টেক্সট লেয়ার (ক্রেডিট ও কল-টু-অ্যাকশন সহ) -->
+                        <span class="chroma-text" id="text-layer">
+                            <span>Crafted by <strong>Shamim Ahmed Nahid</strong></span>
+                            <span class="cta-glow-text" id="cta-element">→ এইরকম সাইট লাগবে?</span>
+                        </span>
+
+                        <!-- হোভার ইফেক্ট সহ ডাইনামিক তীর চিহ্ন -->
+                        <span class="chroma-arrow" id="arrow-layer" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+
             <div class="container footer-bottom-flex">
                 <p>&copy; ২০২৬ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা। সর্বস্বত্ব সংরক্ষিত।</p>
-                <!-- ইউজার রুলস অনুযায়ী ডিজাইনার ক্রেডিট লিংক -->
+                <!-- ইউজার রুলস অনুযায়ী বাধ্যতামূলক ডিজাইনার ক্রেডিট লিংক -->
                 <div class="designer-credit">
-                    <span>ডিজাইন ও উন্নয়ন:</span>
+                    <span>Design &amp; Developed by:</span>
                     <a href="https://shamim.website" target="_blank" rel="noopener noreferrer">Shamim Ahmed Nahid</a>
                 </div>
             </div>
