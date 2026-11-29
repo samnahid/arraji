@@ -338,3 +338,83 @@ function handleAdmissionSubmit(event) {
     closeAdmissionModal();
     event.target.reset();
 }
+
+// ==========================================================================
+// নতুন সংযোজন: ডিজিটাল প্রসপেক্টাস ভিউয়ার লজিক (Prospectus Carousel & Lightbox)
+// ==========================================================================
+const prospectusPages = [
+    'prospectus/01-01.webp',
+    'prospectus/01-02.webp',
+    'prospectus/01-03.webp',
+    'prospectus/01-04.webp',
+    'prospectus/01-05.webp',
+    'prospectus/01-06.webp',
+    'prospectus/01-07.webp',
+    'prospectus/01-08.webp',
+    'prospectus/01-09.webp',
+    'prospectus/01-10.webp',
+    'prospectus/01-11.webp',
+    'prospectus/01-12.webp',
+    'prospectus/01-13.webp',
+    'prospectus/01-14.webp'
+];
+
+let currentProspectusIdx = 0;
+
+function setProspectusPage(index) {
+    if (index < 0 || index >= prospectusPages.length) return;
+    currentProspectusIdx = index;
+    const mainImg = document.getElementById('prospectusMainImg');
+    const pageBadge = document.getElementById('prospectusPageBadge');
+    const thumbs = document.querySelectorAll('.prospectus-thumb-item');
+
+    if (mainImg) {
+        mainImg.src = prospectusPages[currentProspectusIdx];
+    }
+    if (pageBadge) {
+        pageBadge.innerText = পৃষ্ঠা  / ;
+    }
+    thumbs.forEach((thumb, idx) => {
+        thumb.classList.toggle('active', idx === currentProspectusIdx);
+    });
+}
+
+function prevProspectusPage() {
+    let nextIdx = (currentProspectusIdx - 1 + prospectusPages.length) % prospectusPages.length;
+    setProspectusPage(nextIdx);
+}
+
+function nextProspectusPage() {
+    let nextIdx = (currentProspectusIdx + 1) % prospectusPages.length;
+    setProspectusPage(nextIdx);
+}
+
+// লাইটবক্স জুম মডাল (Prospectus & Gallery Image Fullscreen Zoom)
+function openLightbox(src) {
+    const modal = document.getElementById('lightboxModal');
+    const img = document.getElementById('lightboxImg');
+    if (modal && img) {
+        img.src = src;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeLightbox() {
+    const modal = document.getElementById('lightboxModal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+// কীবোর্ড এরো কী দিয়ে প্রসপেক্টাস পৃষ্ঠা পরিবর্তন ও Esc দিয়ে বন্ধ
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+        prevProspectusPage();
+    } else if (e.key === 'ArrowRight') {
+        nextProspectusPage();
+    } else if (e.key === 'Escape') {
+        closeLightbox();
+    }
+});
