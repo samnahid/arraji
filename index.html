@@ -168,18 +168,21 @@
 
         <!-- মোবাইল মেনু ব্যাকড্রপ ওভারলে -->
         <div class="nav-overlay" id="navOverlay"></div>
+        <!-- রিডিং প্রগ্রেস বার -->
+        <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </header>
 
-    <!-- ৩. লাইভ নিউজ মার্কি (News & Notice Marquee Ticker Bar) -->
+    <!-- ৩. লাইভ নিউজ মার্কি (Smooth CSS News & Notice Ticker Bar) -->
     <div class="news-ticker-bar">
         <div class="container ticker-container">
             <div class="ticker-badge">
                 <i class="fa-solid fa-bullhorn"></i> ভর্তি নোটিশ:
             </div>
-            <div class="ticker-content">
-                <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
-                    ✨ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা — জলেশ্বরীতলা প্রধান ক্যাম্পাস ও নতুন সাবগ্রাম শাখায় ভর্তি চলছে! আলহামদুলিল্লাহ, সাবগ্রাম শাখা এখন গুগল ম্যাপসে যুক্ত হয়েছে। যোগাযোগ: 01713-976768, +880 1300-996067
-                </marquee>
+            <div class="ticker-content" role="region" aria-label="ভর্তি নোটিশ">
+                <div class="ticker-track">
+                    <span class="ticker-text">✨ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা — জলেশ্বরীতলা প্রধান ক্যাম্পাস ও নতুন সাবগ্রাম শাখায় ভর্তি চলছে! আলহামদুলিল্লাহ, সাবগ্রাম শাখা এখন গুগল ম্যাপসে যুক্ত হয়েছে। যোগাযোগ: 01713-976768, +880 1300-996067</span>
+                    <span class="ticker-text" aria-hidden="true">✨ আর রাজী ইন্টারন্যাশনাল মাদ্রাসা — জলেশ্বরীতলা প্রধান ক্যাম্পাস ও নতুন সাবগ্রাম শাখায় ভর্তি চলছে! আলহামদুলিল্লাহ, সাবগ্রাম শাখা এখন গুগল ম্যাপসে যুক্ত হয়েছে। যোগাযোগ: 01713-976768, +880 1300-996067</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1327,6 +1330,31 @@
             </div>
         </div>
     </footer>
+
+    <!-- ১৭. গ্যালারি ও ছবি লাইটবক্স মডাল (Fullscreen Gallery Lightbox) -->
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="ছবির পূর্ণাঙ্গ দৃশ্য">
+        <button class="lightbox-close-btn" type="button" onclick="closeLightbox()" aria-label="বন্ধ করুন">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button class="lightbox-nav-btn lightbox-prev" id="lightboxPrevBtn" type="button" aria-label="পূর্ববর্তী ছবি">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImg" src="" alt="ক্যাম্পাস গ্যালারি ছবি">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox-nav-btn lightbox-next" id="lightboxNextBtn" type="button" aria-label="পরবর্তী ছবি">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- ১৮. টোস্ট নোটিফিকেশন কন্টেইনার (In-App Toast Feedback) -->
+    <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+    <!-- ১৯. উপরে ফিরে যান বাটন (Back to Top Floating Button) -->
+    <button class="back-to-top-btn" id="backToTopBtn" type="button" aria-label="পেজের উপরে যান" title="উপরে ফিরে যান">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <!-- স্ক্রিপ্ট লিঙ্ক -->
     <script src="script.js"></script>

@@ -163,10 +163,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const teacherCards = document.querySelectorAll('.teacher-card');
 
     filterButtons.forEach(button => {
+        button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
         button.addEventListener('click', () => {
             // অ্যাক্টিভ বাটন পরিবর্তন
-            filterButtons.forEach(btn => btn.classList.remove('active'));
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-pressed', 'false');
+            });
             button.classList.add('active');
+            button.setAttribute('aria-pressed', 'true');
 
             const filter = button.getAttribute('data-filter');
 
@@ -177,13 +182,102 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (filter === 'all' || categories.includes(filter)) {
                     card.style.display = 'flex';
-                    card.style.animation = 'fadeIn 0.35s ease forwards';
+                    card.style.animation = 'fadeIn 0.25s ease forwards';
                 } else {
                     card.style.display = 'none';
                 }
             });
         });
     });
+
+    // ৩.৫. রিডিং প্রগ্রেস বার ও উপরে ফিরে যান বাটন (Scroll Progress & Back to Top)
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    let scrollTicking = false;
+
+    const updateScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        const progress = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
+
+        if (scrollProgressBar) {
+            scrollProgressBar.style.transform = `scaleX(${progress})`;
+        }
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('visible', scrollTop > 420);
+        }
+        scrollTicking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollUI);
+        }
+    }, { passive: true });
+    updateScrollUI();
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // ৩.৬. গ্যালারি ও হিরো ফটো লাইটবক্স ইন্টিগ্রেশন (Interactive Lightbox Gallery)
+    const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+    const galleryData = galleryItems.map((item) => {
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.gallery-overlay span')?.textContent?.trim() || img?.alt || '';
+        return { src: img?.getAttribute('src') || '', alt: img?.alt || '', caption };
+    }).filter(entry => entry.src);
+
+    galleryItems.forEach((item, idx) => {
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('role', 'button');
+        const label = galleryData[idx]?.caption || 'ছবি বড় করে দেখুন';
+        item.setAttribute('aria-label', `${label} — বড় করে দেখুন`);
+
+        const openItem = () => openGalleryLightbox(galleryData, idx);
+        item.addEventListener('click', openItem);
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openItem();
+            }
+        });
+    });
+
+    const heroPhotoBox = document.querySelector('.hero-graphic .illustration-box');
+    const heroPhotoImg = document.querySelector('.hero-main-illustration');
+    if (heroPhotoBox && heroPhotoImg) {
+        heroPhotoBox.addEventListener('click', () => {
+            openLightbox(heroPhotoImg.getAttribute('src'), heroPhotoImg.alt || 'আর রাজী ইন্টারন্যাশনাল মাদ্রাসা ক্যাম্পাস');
+        });
+    }
+
+    const lightboxModalEl = document.getElementById('lightboxModal');
+    const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+    const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+    if (lightboxPrevBtn) {
+        lightboxPrevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepGalleryLightbox(-1);
+        });
+    }
+    if (lightboxNextBtn) {
+        lightboxNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepGalleryLightbox(1);
+        });
+    }
+    if (lightboxModalEl) {
+        lightboxModalEl.addEventListener('click', (e) => {
+            if (e.target === lightboxModalEl) {
+                closeLightbox();
+            }
+        });
+    }
 
     // ৪. স্ক্রোল অ্যানিমেশন সহ কাউন্টার সংখ্যা (Animated Number Counter)
     const counters = document.querySelectorAll('.counter');
@@ -392,28 +486,68 @@ window.addEventListener('click', (e) => {
     }
 });
 
-// ৭. ফরম সাবমিট নোটিফিকেশন হ্যান্ডলার
+// ৭. ইন-অ্যাপ টোস্ট নোটিফিকেশন ও ফরম সাবমিট হ্যান্ডলার
+function showToast(title, message, duration = 6000) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'toast-item';
+    toast.innerHTML = `
+        <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="toast-body">
+            <div class="toast-title"></div>
+            <p class="toast-msg"></p>
+        </div>
+        <button class="toast-close" type="button" aria-label="নোটিফিকেশন বন্ধ করুন">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    `;
+
+    toast.querySelector('.toast-title').textContent = title;
+    toast.querySelector('.toast-msg').textContent = message;
+
+    const dismiss = () => {
+        toast.classList.add('toast-leaving');
+        setTimeout(() => toast.remove(), 220);
+    };
+
+    toast.querySelector('.toast-close').addEventListener('click', dismiss);
+    container.appendChild(toast);
+
+    if (duration > 0) {
+        setTimeout(dismiss, duration);
+    }
+}
+
 function handleFormSubmit(event) {
     event.preventDefault();
-    alert('ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে। আমাদের প্রতিনিধি দ্রুত আপনার সাথে যোগাযোগ করবেন।');
+    showToast(
+        'বার্তা সফলভাবে পাঠানো হয়েছে',
+        'ধন্যবাদ! আমাদের প্রতিনিধি দ্রুত আপনার সাথে যোগাযোগ করবেন।'
+    );
     event.target.reset();
 }
 
 function handleAdmissionSubmit(event) {
     event.preventDefault();
     // শিক্ষার্থীর নাম এবং নির্বাচিত শাখা সংগ্রহ করা
-    const studentName = document.getElementById('studentName')?.value || 'শিক্ষার্থী';
+    const studentName = document.getElementById('studentName')?.value?.trim() || 'শিক্ষার্থী';
     const branchName = document.getElementById('selectedBranch')?.value || 'নির্বাচিত শাখা';
-    
-    // সফল রেজিস্ট্রেশন নিশ্চিতকরণ ও পরবর্তী ধাপের স্পষ্ট বার্তা
-    alert(`আলহামদুলিল্লাহ! ${studentName}-এর অনলাইন রেজিস্ট্রেশন (${branchName})-এ সফলভাবে জমা হয়েছে।\n\n📌 পরবর্তী ধাপ: আগামী ২৪ ঘণ্টার মধ্যে আমাদের ভর্তি সেল থেকে আপনার অভিভাবক নম্বরে কল করে ভর্তি পরীক্ষা ও সাক্ষাৎকারের সময় জানিয়ে দেওয়া হবে।`);
     
     closeAdmissionModal();
     event.target.reset();
+
+    // সফল রেজিস্ট্রেশন নিশ্চিতকরণ ও পরবর্তী ধাপের স্পষ্ট বার্তা
+    showToast(
+        `আলহামদুলিল্লাহ! ${studentName}-এর রেজিস্ট্রেশন সম্পন্ন`,
+        `(${branchName}) — আগামী ২৪ ঘণ্টার মধ্যে আমাদের ভর্তি সেল থেকে আপনার অভিভাবক নম্বরে কল করে সাক্ষাৎকারের সময় জানিয়ে দেওয়া হবে।`,
+        7500
+    );
 }
 
 // ==========================================================================
-// নতুন সংযোজন: ডিজিটাল প্রসপেক্টাস ভিউয়ার লজিক (Prospectus Carousel & Lightbox)
+// নতুন সংযোজন: ডিজিটাল প্রসপেক্টাস ও গ্যালারি লাইটবক্স ভিউয়ার লজিক
 // ==========================================================================
 const prospectusPages = [
     'prospectus/01-01.webp',
@@ -433,6 +567,8 @@ const prospectusPages = [
 ];
 
 let currentProspectusIdx = 0;
+let activeLightboxItems = [];
+let activeLightboxIdx = -1;
 
 function setProspectusPage(index) {
     if (index < 0 || index >= prospectusPages.length) return;
@@ -462,32 +598,83 @@ function nextProspectusPage() {
     setProspectusPage(nextIdx);
 }
 
-// লাইটবক্স জুম মডাল (Prospectus & Gallery Image Fullscreen Zoom)
-function openLightbox(src) {
+function renderLightboxItem(src, caption = '', alt = '') {
     const modal = document.getElementById('lightboxModal');
     const img = document.getElementById('lightboxImg');
+    const captionEl = document.getElementById('lightboxCaption');
+    const prevBtn = document.getElementById('lightboxPrevBtn');
+    const nextBtn = document.getElementById('lightboxNextBtn');
+
     if (modal && img) {
         img.src = src;
+        img.alt = alt || caption || 'ক্যাম্পাস গ্যালারি ছবি';
+        if (captionEl) {
+            captionEl.textContent = caption;
+        }
+        const hasMultiple = activeLightboxItems.length > 1;
+        if (prevBtn) prevBtn.hidden = !hasMultiple;
+        if (nextBtn) nextBtn.hidden = !hasMultiple;
+
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
 }
 
+// লাইটবক্স জুম মডাল (Prospectus & Gallery Image Fullscreen Zoom)
+function openLightbox(src, caption = '') {
+    activeLightboxItems = [];
+    activeLightboxIdx = -1;
+    renderLightboxItem(src, caption, caption);
+}
+
+function openGalleryLightbox(items, index) {
+    if (!items || !items.length) return;
+    activeLightboxItems = items;
+    activeLightboxIdx = index;
+    const item = activeLightboxItems[activeLightboxIdx];
+    renderLightboxItem(item.src, item.caption, item.alt);
+}
+
+function stepGalleryLightbox(delta) {
+    if (activeLightboxItems.length <= 1) return;
+    activeLightboxIdx = (activeLightboxIdx + delta + activeLightboxItems.length) % activeLightboxItems.length;
+    const item = activeLightboxItems[activeLightboxIdx];
+    renderLightboxItem(item.src, item.caption, item.alt);
+}
+
 function closeLightbox() {
     const modal = document.getElementById('lightboxModal');
-    if (modal) {
+    if (modal && modal.classList.contains('active')) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
     }
 }
 
-// কীবোর্ড এরো কী দিয়ে প্রসপেক্টাস পৃষ্ঠা পরিবর্তন ও Esc দিয়ে বন্ধ
+// কীবোর্ড এরো কী দিয়ে লাইটবক্স/প্রসপেক্টাস পরিবর্তন ও Esc দিয়ে সকল মডাল বন্ধ
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') {
-        prevProspectusPage();
-    } else if (e.key === 'ArrowRight') {
-        nextProspectusPage();
-    } else if (e.key === 'Escape') {
+    const lightboxActive = document.getElementById('lightboxModal')?.classList.contains('active');
+
+    if (e.key === 'Escape') {
         closeLightbox();
+        closeAdmissionModal();
+        closeVideoModal();
+        return;
+    }
+
+    if (lightboxActive && activeLightboxItems.length > 1) {
+        if (e.key === 'ArrowLeft') {
+            stepGalleryLightbox(-1);
+        } else if (e.key === 'ArrowRight') {
+            stepGalleryLightbox(1);
+        }
+        return;
+    }
+
+    if (document.getElementById('prospectusMainImg')) {
+        if (e.key === 'ArrowLeft') {
+            prevProspectusPage();
+        } else if (e.key === 'ArrowRight') {
+            nextProspectusPage();
+        }
     }
 });
