@@ -134,22 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
         counterObserver.observe(statsWrapper);
     }
 
-    // ৫. পেমেন্ট সতর্কীকরণ ব্যানারের উচ্চতা অনুযায়ী স্টিকি হেডার অফসেট সিঙ্ক (Dynamic Sticky Header Offset)
-    const paymentBanner = document.getElementById('paymentIncompleteBanner');
-    const syncPaymentBannerHeight = () => {
-        if (paymentBanner) {
-            const height = paymentBanner.offsetHeight;
-            document.documentElement.style.setProperty('--payment-banner-height', `${height}px`);
-        }
-    };
-    syncPaymentBannerHeight();
-    window.addEventListener('resize', syncPaymentBannerHeight);
-    if (paymentBanner && typeof ResizeObserver !== 'undefined') {
-        const bannerObserver = new ResizeObserver(syncPaymentBannerHeight);
-        bannerObserver.observe(paymentBanner);
-    }
-
-    // ৬. শামীম ম্যাগনেটিক রেইনবো ক্রেডিট ব্যাজ ৩ডি ফিজিক্স ও প্যারালাক্স (Shamim Magnetic Badge Physics)
+    // ৫. শামীম ম্যাগনেটিক রেইনবো ক্রেডিট ব্যাজ ৩ডি ফিজিক্স ও প্যারালাক্স (Shamim Magnetic Badge Physics)
     const badgePhysicsAnchor = document.getElementById('physics-anchor');
     const innerDot = document.getElementById('live-dot');
     const innerAvatar = document.getElementById('avatar-layer');
