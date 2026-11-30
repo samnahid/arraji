@@ -9,21 +9,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.getElementById('navLinks');
     const navOverlay = document.getElementById('navOverlay');
     const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const mobileDrawerMedia = window.matchMedia('(max-width: 1024px)');
+
+    const hasActiveModal = () => {
+        return Boolean(
+            document.querySelector('#admissionModal.active, #videoModal.active, #lightboxModal.active')
+        );
+    };
+
+    const syncDrawerAria = (isOpen) => {
+        if (!navLinks) return;
+        if (mobileDrawerMedia.matches) {
+            navLinks.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        } else {
+            navLinks.removeAttribute('aria-hidden');
+        }
+    };
 
     // ড্রয়ার খোলার ও বন্ধ করার কমন ফাংশন
     const toggleMenu = (shouldOpen) => {
+        if (!navLinks || !hamburgerMenu) return;
         const isOpen = typeof shouldOpen === 'boolean' ? shouldOpen : !navLinks.classList.contains('active');
         navLinks.classList.toggle('active', isOpen);
         hamburgerMenu.classList.toggle('active', isOpen);
         hamburgerMenu.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        syncDrawerAria(isOpen);
+
         if (navOverlay) {
             navOverlay.classList.toggle('active', isOpen);
         }
-        // ড্রয়ার চলাকালীন ব্যাকগ্রাউন্ড বডি স্ক্রোল লক/আনলক
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+
+        // ড্রয়ার চলাকালীন ব্যাকগ্রাউন্ড বডি স্ক্রোল লক/আনলক (অন্য মডাল খোলা থাকলে লক বজায় রাখা)
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+        } else if (!hasActiveModal()) {
+            document.body.style.overflow = '';
+        }
     };
 
     if (hamburgerMenu && navLinks) {
+        syncDrawerAria(false);
+
         hamburgerMenu.addEventListener('click', () => toggleMenu());
 
         if (drawerCloseBtn) {
@@ -34,15 +60,77 @@ document.addEventListener('DOMContentLoaded', () => {
             navOverlay.addEventListener('click', () => toggleMenu(false));
         }
 
-        // ড্রয়ারের যেকোনো লিংকে বা ভর্তি বাটনে ক্লিক করলে নিজে থেকেই বন্ধ হবে
-        const navItems = navLinks.querySelectorAll('.nav-item, .drawer-reg-btn');
-        navItems.forEach(item => {
+        // ড্রয়ারের যেকোনো লিংকে বা ভর্তি বাটনে ক্লিক করলে নিজে থেকেই বন্ধ হবে এবং অ্যাক্টিভ স্টেট আপডেট হবে
+        const navSectionLinks = Array.from(navLinks.querySelectorAll('.nav-item[href^="#"]'));
+        const navInteractiveItems = navLinks.querySelectorAll('.nav-item, .drawer-reg-btn');
+        navInteractiveItems.forEach(item => {
             item.addEventListener('click', () => {
+                if (item.matches('.nav-item[href^="#"]')) {
+                    navSectionLinks.forEach(link => link.classList.remove('active'));
+                    item.classList.add('active');
+                }
                 if (navLinks.classList.contains('active')) {
                     toggleMenu(false);
                 }
             });
         });
+
+        // স্ক্রোল অনুযায়ী বর্তমান সেকশনের নেভিগেশন লিংক অ্যাক্টিভ রাখা
+        const trackedSections = navSectionLinks
+            .map(link => {
+                const targetId = link.getAttribute('href').slice(1);
+                const sectionEl = targetId ? document.getElementById(targetId) : null;
+                return sectionEl ? { link, sectionEl } : null;
+            })
+            .filter(Boolean);
+
+        if (trackedSections.length > 0 && typeof IntersectionObserver !== 'undefined') {
+            const navSectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const matched = trackedSections.find(item => item.sectionEl === entry.target);
+                        if (matched) {
+                            navSectionLinks.forEach(link => link.classList.remove('active'));
+                            matched.link.classList.add('active');
+                        }
+                    }
+                });
+            }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+            trackedSections.forEach(({ sectionEl }) => navSectionObserver.observe(sectionEl));
+        }
+
+        // মোবাইল ড্রয়ার ডানদিকে সোয়াইপ করে বন্ধ করার টাচ সাপোর্ট
+        let touchStartX = 0;
+        let touchStartY = 0;
+        navLinks.addEventListener('touchstart', (e) => {
+            if (!navLinks.classList.contains('active') || e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        navLinks.addEventListener('touchend', (e) => {
+            if (!navLinks.classList.contains('active') || e.changedTouches.length !== 1) return;
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            const deltaY = Math.abs(e.changedTouches[0].clientY - touchStartY);
+            if (deltaX > 65 && deltaX > deltaY * 1.4) {
+                toggleMenu(false);
+            }
+        }, { passive: true });
+
+        // ডেস্কটপ ভিউতে রিসাইজ করলে ড্রয়ার স্বয়ংক্রিয়ভাবে রিসেট হবে
+        const handleViewportChange = (e) => {
+            if (!e.matches && navLinks.classList.contains('active')) {
+                toggleMenu(false);
+            } else {
+                syncDrawerAria(navLinks.classList.contains('active'));
+            }
+        };
+        if (typeof mobileDrawerMedia.addEventListener === 'function') {
+            mobileDrawerMedia.addEventListener('change', handleViewportChange);
+        } else {
+            window.addEventListener('resize', () => handleViewportChange(mobileDrawerMedia));
+        }
 
         // Esc কি চাপলে ড্রয়ার বন্ধ হবে
         document.addEventListener('keydown', (e) => {
@@ -134,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         counterObserver.observe(statsWrapper);
     }
 
-    // ৫. শামীম ম্যাগনেটিক রেইনবো ক্রেডিট ব্যাজ ৩ডি ফিজিক্স ও প্যারালাক্স (Shamim Magnetic Badge Physics)
+    // ৬. শামীম ম্যাগনেটিক রেইনবো ক্রেডিট ব্যাজ ৩ডি ফিজিক্স ও প্যারালাক্স (Shamim Magnetic Badge Physics)
     const badgePhysicsAnchor = document.getElementById('physics-anchor');
     const innerDot = document.getElementById('live-dot');
     const innerAvatar = document.getElementById('avatar-layer');
@@ -357,7 +445,7 @@ function setProspectusPage(index) {
         mainImg.src = prospectusPages[currentProspectusIdx];
     }
     if (pageBadge) {
-        pageBadge.innerText = পৃষ্ঠা  / ;
+        pageBadge.innerText = `পৃষ্ঠা ${currentProspectusIdx + 1} / ${prospectusPages.length}`;
     }
     thumbs.forEach((thumb, idx) => {
         thumb.classList.toggle('active', idx === currentProspectusIdx);
