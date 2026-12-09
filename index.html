@@ -261,6 +261,11 @@
                     <a class="btn btn-android" href="ar raji android apk.apk" download="AR-RAJI-Madrasah.apk" title="আমাদের অফলাইন অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন (১৭ MB)">
                         <i class="fa-brands fa-android"></i> <span>অ্যাপ ডাউনলোড (APK)</span>
                     </a>
+                    <!-- পরিচিতি ভিডিও (YouTube, পপআপে চলে) -->
+                    <button type="button" class="btn btn-play" onclick="openVideoModal()" title="মাদ্রাসার পরিচিতি ভিডিও দেখুন">
+                        <div class="play-icon-box"><i class="fa-solid fa-play"></i></div>
+                        <span>পরিচিতি ভিডিও</span>
+                    </button>
                     <!-- ফেসবুক অফিসিয়াল ভিডিও লিংক -->
                     <a class="btn btn-play" href="https://www.facebook.com/arrajiinmadrasah/videos/" target="_blank" rel="noopener noreferrer">
                         <div class="play-icon-box"><i class="fa-brands fa-facebook"></i></div>
@@ -1245,12 +1250,9 @@
     <div class="modal-overlay" id="videoModal">
         <div class="modal-card video-modal-card">
             <button class="modal-close" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
-            <h3 class="mb-3 text-center">মাদ্রাসার পরিচিতি অ্যানিমেশন ভিডিও</h3>
-            <div class="video-wrapper">
-                <video controls id="introVideo" width="100%" preload="none" playsinline data-src="animation.mp4">
-                    আপনার ব্রাউজারে ভিডিও সমর্থিত নয়।
-                </video>
-            </div>
+            <h3 class="mb-3 text-center">মাদ্রাসার পরিচিতি ভিডিও</h3>
+            <!-- ভিডিও শুধু পপআপ খুললেই লোড হয়, যাতে সাইট দ্রুত থাকে -->
+            <div class="video-wrapper yt-wrapper" id="introVideoWrap" data-youtube-id="5t7pthct0pw"></div>
         </div>
     </div>
 

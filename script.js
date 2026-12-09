@@ -448,46 +448,32 @@ function closeAdmissionModal() {
     }
 }
 
-// ৬. ভিডিও অ্যানিমেশন পপআপ মডাল (Video Player Modal Functions)
+// ৬. পরিচিতি ভিডিও পপআপ (YouTube, শুধু খুললেই লোড হয়)
 function openVideoModal() {
     const videoModal = document.getElementById('videoModal');
-    const video = document.getElementById('introVideo');
-    if (videoModal) {
-        videoModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        if (video) {
-            // ভিডিও শুধু মডাল খুললেই লোড হবে (পেজ দ্রুত খুলবে)
-            if (!video.getAttribute('src') && video.dataset.src) {
-                video.addEventListener('error', showVideoFallback, { once: true });
-                video.src = video.dataset.src;
-            }
-            const playPromise = video.play();
-            if (playPromise && playPromise.catch) playPromise.catch(() => {});
-        }
+    const wrap = document.getElementById('introVideoWrap');
+    if (!videoModal) return;
+    videoModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (wrap && !wrap.querySelector('iframe')) {
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + wrap.dataset.youtubeId + '?autoplay=1&rel=0&playsinline=1';
+        iframe.title = 'আর রাজী ইন্টারন্যাশনাল মাদ্রাসা পরিচিতি ভিডিও';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        wrap.appendChild(iframe);
     }
-}
-
-// ভিডিও ফাইল না পাওয়া গেলে সুন্দর বার্তা দেখানো
-function showVideoFallback() {
-    const wrapper = document.querySelector('#videoModal .video-wrapper');
-    if (!wrapper) return;
-    wrapper.innerHTML = '<div style="padding:32px 16px;text-align:center;line-height:1.8">' +
-        '<p style="font-size:1.1rem;margin-bottom:12px">পরিচিতি ভিডিওটি শীঘ্রই আসছে, ইনশাআল্লাহ।</p>' +
-        '<a class="btn btn-primary" href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer">' +
-        '<i class="fa-brands fa-facebook-f"></i> ফেসবুক পেজে ভিডিও দেখুন</a></div>';
 }
 
 function closeVideoModal() {
     const videoModal = document.getElementById('videoModal');
-    const video = document.getElementById('introVideo');
-    if (videoModal) {
-        videoModal.classList.remove('active');
-        document.body.style.overflow = 'auto';
-        if (video) {
-            video.pause();
-            video.currentTime = 0;
-        }
-    }
+    const wrap = document.getElementById('introVideoWrap');
+    if (!videoModal) return;
+    videoModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    // iframe সরিয়ে দিলে ভিডিও বন্ধ হয়ে যায়
+    if (wrap) wrap.innerHTML = '';
 }
 
 // মডালের বাইরের ব্যাকগ্রাউন্ডে ক্লিক করলে বন্ধ হওয়া
