@@ -456,9 +456,25 @@ function openVideoModal() {
         videoModal.classList.add('active');
         document.body.style.overflow = 'hidden';
         if (video) {
-            video.play();
+            // ভিডিও শুধু মডাল খুললেই লোড হবে (পেজ দ্রুত খুলবে)
+            if (!video.getAttribute('src') && video.dataset.src) {
+                video.addEventListener('error', showVideoFallback, { once: true });
+                video.src = video.dataset.src;
+            }
+            const playPromise = video.play();
+            if (playPromise && playPromise.catch) playPromise.catch(() => {});
         }
     }
+}
+
+// ভিডিও ফাইল না পাওয়া গেলে সুন্দর বার্তা দেখানো
+function showVideoFallback() {
+    const wrapper = document.querySelector('#videoModal .video-wrapper');
+    if (!wrapper) return;
+    wrapper.innerHTML = '<div style="padding:32px 16px;text-align:center;line-height:1.8">' +
+        '<p style="font-size:1.1rem;margin-bottom:12px">পরিচিতি ভিডিওটি শীঘ্রই আসছে, ইনশাআল্লাহ।</p>' +
+        '<a class="btn btn-primary" href="https://www.facebook.com/arrajiinmadrasah/" target="_blank" rel="noopener noreferrer">' +
+        '<i class="fa-brands fa-facebook-f"></i> ফেসবুক পেজে ভিডিও দেখুন</a></div>';
 }
 
 function closeVideoModal() {

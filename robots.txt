@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arrajiintmadrasah.com/sitemap.xml
