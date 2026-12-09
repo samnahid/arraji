@@ -247,11 +247,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // হিরো ছবির জায়গায় ক্লিক করলে সেখানেই পরিচিতি ভিডিও চলবে (ক্লিকের আগে কিছু লোড হয় না)
     const heroPhotoBox = document.querySelector('.hero-graphic .illustration-box');
-    const heroPhotoImg = document.querySelector('.hero-main-illustration');
-    if (heroPhotoBox && heroPhotoImg) {
+    const heroPlayBtn = document.getElementById('heroPlayBtn');
+    if (heroPhotoBox && heroPlayBtn) {
         heroPhotoBox.addEventListener('click', () => {
-            openLightbox(heroPhotoImg.getAttribute('src'), heroPhotoImg.alt || 'আর রাজী ইন্টারন্যাশনাল মাদ্রাসা ক্যাম্পাস');
+            if (heroPhotoBox.classList.contains('is-playing')) return;
+            heroPhotoBox.classList.add('is-playing');
+            const iframe = document.createElement('iframe');
+            iframe.className = 'hero-video-frame';
+            iframe.src = 'https://www.youtube-nocookie.com/embed/' + heroPlayBtn.dataset.youtubeId + '?autoplay=1&rel=0&playsinline=1';
+            iframe.title = 'আর রাজী ইন্টারন্যাশনাল মাদ্রাসা পরিচিতি ভিডিও';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.allowFullscreen = true;
+            heroPhotoBox.appendChild(iframe);
         });
     }
 
